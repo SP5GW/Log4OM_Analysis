@@ -1,0 +1,77 @@
+service,band,dxcc,entity_name,continent,callsigns,qso_count,latest_qso_utc
+lotw,160m,206,Austria,EU,"[""OE0YOTA""]",1,2024-12-12 20:14:00Z
+lotw,160m,503,Czech Republic,EU,"[""OK2EW""]",1,2024-12-25 00:49:00Z
+lotw,160m,145,Latvia,EU,"[""YL3CW""]",1,2024-12-12 20:20:00Z
+lotw,80m,501,Bosnia-Herzegovina,EU,"[""E74A""]",1,2024-03-29 23:56:00Z
+lotw,80m,52,Estonia,EU,"[""ES5RAL"", ""ES8GP""]",2,2024-06-06 20:25:00Z
+lotw,80m,236,Greece,EU,"[""SV1EGE""]",1,2024-10-10 19:02:00Z
+lotw,80m,296,Serbia,EU,"[""YU1XA"", ""YU7AS""]",2,2024-06-15 19:53:00Z
+lotw,80m,281,Spain,EU,"[""EA1IOK""]",2,2024-12-21 00:31:00Z
+lotw,60m,206,Austria,EU,"[""OE9GWV""]",3,2024-09-20 21:08:00Z
+lotw,60m,284,Sweden,EU,"[""SM5WXF""]",1,2024-10-11 23:35:00Z
+lotw,60m,75,Georgia,AS,"[""4L7T""]",1,2024-09-28 02:39:00Z
+lotw,60m,336,Israel,AS,"[""4Z1KN""]",1,2024-12-25 00:33:00Z
+lotw,60m,390,Turkey,AS,"[""TA7DX""]",1,2024-11-20 21:09:00Z
+lotw,60m,1,Canada,NA,"[""VE1YX""]",1,2024-10-27 21:43:00Z
+lotw,40m,245,Ireland,EU,"[""EI4JJB"", ""EI9HX""]",2,2024-10-27 19:04:00Z
+lotw,40m,514,Montenegro,EU,"[""4O4DB""]",1,2024-11-15 23:07:00Z
+lotw,40m,502,North Macedonia,EU,"[""Z36T""]",1,2024-03-23 21:53:00Z
+lotw,40m,278,San Marino,EU,"[""T70A""]",1,2024-10-26 01:12:00Z
+lotw,40m,225,Sardinia,EU,"[""IQ0AH""]",1,2024-05-11 21:08:00Z
+lotw,40m,318,China,AS,"[""BI8AWT""]",1,2024-11-15 21:49:00Z
+lotw,40m,75,Georgia,AS,"[""4L2M""]",1,2024-10-26 00:12:00Z
+lotw,40m,339,Japan,AS,"[""JH3NGD""]",1,2024-11-01 21:32:00Z
+lotw,40m,291,United States of America,NA,"[""NV3K""]",1,2024-08-24 03:15:00Z
+lotw,30m,21,Balearic Islands,EU,"[""AO675SK""]",1,2024-05-06 20:35:00Z
+lotw,30m,27,Belarus,EU,"[""EW8OO""]",1,2024-05-19 09:30:00Z
+lotw,30m,233,Gibraltar,EU,"[""ZB2CM""]",1,2024-11-10 00:28:00Z
+lotw,30m,522,Kosovo,EU,"[""Z62NS""]",1,2024-06-15 20:46:00Z
+lotw,30m,296,Serbia,EU,"[""YU7AS""]",1,2024-06-22 19:30:00Z
+lotw,30m,499,Slovenia,EU,"[""S55X""]",1,2024-12-22 10:28:00Z
+lotw,30m,287,Switzerland,EU,"[""HB9EKI""]",1,2024-04-28 07:33:00Z
+lotw,30m,75,Georgia,AS,"[""4L7T""]",1,2024-05-08 19:39:00Z
+lotw,20m,114,Isle of Man,EU,"[""MD0IUX""]",1,2024-07-04 21:51:00Z
+lotw,20m,257,Malta,EU,"[""9H/F5IRO"", ""9H1RZ"", ""9H5BM"", ""9H6HE""]",4,2024-09-16 19:20:00Z
+lotw,20m,424,Ghana,AF,"[""9G1AA""]",1,2024-05-16 19:35:00Z
+lotw,20m,305,Bangladesh,AS,"[""S2TW""]",1,2024-10-27 16:29:00Z
+lotw,20m,75,Georgia,AS,"[""4L6AM""]",1,2024-10-27 04:10:00Z
+lotw,20m,363,Mongolia,AS,"[""JT1CO""]",1,2024-05-07 21:18:00Z
+lotw,20m,62,Barbados,NA,"[""8P6ET""]",1,2024-08-17 22:41:00Z
+lotw,20m,79,Guadeloupe,NA,"[""FG4AO"", ""FG5FI""]",2,2024-08-17 21:11:00Z
+lotw,20m,90,Trinidad & Tobago,SA,"[""9Z4BM""]",1,2024-10-27 03:17:00Z
+lotw,17m,503,Czech Republic,EU,"[""OK1OA"", ""OK24YOTA""]",2,2024-12-25 14:39:00Z
+lotw,17m,522,Kosovo,EU,"[""Z62NS""]",1,2024-06-10 20:43:00Z
+lotw,17m,266,Norway,EU,"[""LB3BJ"", ""LB3BJ/P""]",2,2024-07-20 08:01:00Z
+lotw,17m,409,Cabo Verde,AF,"[""D4UM""]",1,2024-08-23 20:28:00Z
+lotw,17m,464,Namibia,AF,"[""V51CO""]",1,2024-11-03 16:56:00Z
+lotw,17m,379,Seychelles,AF,"[""S79VU""]",1,2024-08-24 19:09:00Z
+lotw,17m,292,Uzbekistan,AS,"[""UK8IF"", ""UK8UA""]",2,2024-10-12 14:36:00Z
+lotw,17m,299,West Malaysia,AS,"[""9M67MN""]",1,2024-08-27 17:43:00Z
+lotw,17m,70,Cuba,NA,"[""CO8LY""]",1,2024-05-01 09:09:00Z
+lotw,17m,79,Guadeloupe,NA,"[""FG4AO"", ""FG5FI""]",2,2024-11-01 20:16:00Z
+lotw,17m,78,Haiti,NA,"[""4V1SAVANNAH""]",2,2024-09-29 19:53:00Z
+lotw,17m,141,Falkland Islands,SA,"[""VP8LP""]",1,2024-07-05 18:30:00Z
+lotw,15m,206,Austria,EU,"[""OE2OGL""]",1,2024-06-17 18:31:00Z
+lotw,15m,212,Bulgaria,EU,"[""LZ1ZF"", ""LZ2VU"", ""LZ5K""]",3,2024-10-27 14:40:00Z
+lotw,15m,239,Hungary,EU,"[""HA1WQ""]",1,2024-06-07 18:24:00Z
+lotw,15m,522,Kosovo,EU,"[""Z62NS""]",1,2024-12-24 13:49:00Z
+lotw,15m,145,Latvia,EU,"[""YL3CW""]",1,2024-07-20 07:34:00Z
+lotw,15m,514,Montenegro,EU,"[""4O4DB""]",2,2024-06-12 20:49:00Z
+lotw,15m,269,Poland,EU,"[""SP7FAC"", ""SP900CPZ"", ""SQ5SQF""]",3,2024-08-21 17:23:00Z
+lotw,15m,278,San Marino,EU,"[""T70A"", ""T7OA""]",2,2024-10-27 09:30:00Z
+lotw,15m,330,Iran,AS,"[""EP2LMA""]",1,2024-05-26 17:44:00Z
+lotw,15m,391,United Arab Emirates,AS,"[""A61DI""]",1,2024-09-01 11:23:00Z
+lotw,12m,54,European Russia,EU,"[""UI6A""]",1,2024-10-13 11:12:00Z
+lotw,12m,230,Germany,EU,"[""DJ1AA""]",1,2024-11-02 12:03:00Z
+lotw,12m,179,Moldova,EU,"[""ER3CT""]",1,2024-07-20 20:06:00Z
+lotw,12m,15,Asiatic Russia,AS,"[""RY9W""]",1,2024-09-22 09:45:00Z
+lotw,12m,75,Georgia,AS,"[""4L7T""]",1,2024-12-22 06:27:00Z
+lotw,12m,369,Nepal,AS,"[""9N7NQ""]",1,2024-09-22 14:48:00Z
+lotw,12m,315,Sri Lanka,AS,"[""4S7AB""]",1,2024-12-28 09:22:00Z
+lotw,10m,54,European Russia,EU,"[""UA4S""]",1,2024-10-26 07:24:00Z
+lotw,10m,122,Jersey,EU,"[""GJ0KYZ""]",1,2024-04-28 11:52:00Z
+lotw,10m,29,Canary Islands,AF,"[""EA8AIN""]",2,2024-07-06 14:45:00Z
+lotw,10m,292,Uzbekistan,AS,"[""UK9AA""]",1,2024-10-27 09:49:00Z
+lotw,10m,79,Guadeloupe,NA,"[""FG5FI""]",1,2024-10-12 15:09:00Z
+lotw,2m,27,Belarus,EU,"[""EU3AB""]",1,2024-02-17 13:50:00Z
+lotw,70cm,284,Sweden,EU,"[""SA0PRJ""]",1,2023-11-04 14:14:00Z

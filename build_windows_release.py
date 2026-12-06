@@ -1,0 +1,33 @@
+"""Build a Windows release ZIP from the public project files."""
+
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+RELEASE_FILES = (
+    'Start Log4OM Analysis.cmd', 'start_log4om.py', 'requirements.txt',
+    'prepare_snapshot.py', 'generate_report.py', 'analytics.py', 'dashboard.py',
+    'database.py', 'queries.sql', 'tools.py', 'DXCC_ENTITIES.csv', 'DXCC_ENTITIES.md',
+    'Agents.md', 'README.md', 'ARCHITECTURE.md', 'REQUIREMENTS.md', 'ANALYTICS_RULES.md',
+    'LOG4OM_SCHEMA.md', 'LOG4OM_SEMANTICS.md', 'TOOLS.md',
+    'tests/test_analytics.py', 'tests/test_snapshot.py',
+    '.agents/skills/dxcc-gap-report/SKILL.md',
+    '.agents/skills/log4om-chat-analysis/SKILL.md',
+    '.agents/skills/prepare-log4om-snapshot/SKILL.md',
+)
+
+
+def main() -> None:
+    for name in RELEASE_FILES:
+        if not (PROJECT_ROOT / name).is_file():
+            raise FileNotFoundError(name)
+    target = PROJECT_ROOT / 'dist' / 'Log4OM-Analysis-Windows.zip'
+    target.parent.mkdir(exist_ok=True)
+    with ZipFile(target, 'w', compression=ZIP_DEFLATED) as archive:
+        for name in RELEASE_FILES:
+            archive.write(PROJECT_ROOT / name, f'Log4OM-Analysis/{name}')
+    print(target)
+
+
+if __name__ == '__main__':
+    main()

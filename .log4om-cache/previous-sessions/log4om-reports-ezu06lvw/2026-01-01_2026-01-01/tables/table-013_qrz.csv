@@ -1,0 +1,12 @@
+service,band,dxcc,entity_name,continent,callsigns,qso_count,latest_qso_utc
+qrz,40m,281,Spain,EU,"[""EG4WWA""]",1,2026-01-01 19:22:00Z
+qrz,20m,248,Italy,EU,"[""II1WWA""]",1,2026-01-01 12:43:00Z
+qrz,20m,296,Serbia,EU,"[""YU45MJA""]",1,2026-01-01 12:42:00Z
+qrz,17m,248,Italy,EU,"[""II6WWA""]",2,2026-01-01 14:04:00Z
+qrz,17m,291,United States of America,NA,"[""N3EON""]",1,2026-01-01 12:32:00Z
+qrz,15m,281,Spain,EU,"[""EG4WWA""]",1,2026-01-01 11:34:00Z
+qrz,10m,281,Spain,EU,"[""EG4WWA""]",1,2026-01-01 09:42:00Z
+qrz,10m,223,United Kingdom of Great Britain and Northern Ireland,EU,"[""G1RUE""]",1,2026-01-01 12:15:00Z
+qrz,10m,409,Cabo Verde,AF,"[""D4W""]",1,2026-01-01 09:43:00Z
+qrz,10m,369,Nepal,AS,"[""9N2NK""]",1,2026-01-01 09:18:00Z
+qrz,10m,166,Mariana Islands,OC,"[""KH0/KC0W""]",1,2026-01-01 09:34:00Z

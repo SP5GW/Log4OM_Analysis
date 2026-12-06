@@ -1,0 +1,4 @@
+year,partial,growth_vs_previous_full_year_pct,qsos,lotw_confirmed,qrz_confirmed,lotw_rate,qrz_rate
+2023,False,,48,12,28,25.0,58.3
+2024,False,4562.5,2238,1388,1616,62.0,72.2
+2025,True,,19,9,12,47.4,63.2

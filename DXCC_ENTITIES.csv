@@ -1,0 +1,404 @@
+# Source: ARRL DXCC Entities List (current: 2026-01; deleted: 2022-02), compiled 2026-12-06 — https://www.arrl.org/files/file/DXCC/Current_Deleted.txt
+dxcc,entity_name,continent,active
+1,Canada,NA,true
+2,Abu Ail Islands,AS,false
+3,Afghanistan,AS,true
+4,Agalega & St. Brandon Islands,AF,true
+5,Aland Islands,EU,true
+6,Alaska,NA,true
+7,Albania,EU,true
+8,Aldabra,AF,false
+9,American Samoa,OC,true
+10,Amsterdam & St. Paul Islands,AF,true
+11,Andaman & Nicobar Islands,AS,true
+12,Anguilla,NA,true
+13,Antarctica,AN,true
+14,Armenia,AS,true
+15,Asiatic Russia,AS,true
+16,New Zealand Subantarctic Islands,OC,true
+17,Aves Island,NA,true
+18,Azerbaijan,AS,true
+19,Bajo Nuevo,NA,false
+20,Baker & Howland Islands,OC,true
+21,Balearic Islands,EU,true
+22,Palau,OC,true
+23,Blenheim Reef,AF,false
+24,Bouvet,AF,true
+25,British North Borneo,OC,false
+26,British Somaliland,AF,false
+27,Belarus,EU,true
+28,Canal Zone,NA,false
+29,Canary Islands,AF,true
+30,Celebes & Molucca Islands,OC,false
+31,Central Kiribati,OC,true
+32,Ceuta & Melilla,AF,true
+33,Chagos Islands,AF,true
+34,Chatham Islands,OC,true
+35,Christmas Island,OC,true
+36,Clipperton Island,NA,true
+37,Cocos Island,NA,true
+38,Cocos (Keeling) Islands,OC,true
+39,Comoros (deleted),AF,false
+40,Crete,EU,true
+41,Crozet Island,AF,true
+42,"Damao, Diu",AS,false
+43,Desecheo Island,NA,true
+44,Desroches,AF,false
+45,Dodecanese,EU,true
+46,East Malaysia,OC,true
+47,Easter Island,SA,true
+48,East Kiribati,OC,true
+49,Equatorial Guinea,AF,true
+50,Mexico,NA,true
+51,Eritrea,AF,true
+52,Estonia,EU,true
+53,Ethiopia,AF,true
+54,European Russia,EU,true
+55,Farquhar,AF,false
+56,Fernando de Noronha,SA,true
+57,French Equatorial Africa,AF,false
+58,French Indo-China,AS,false
+59,French West Africa,AF,false
+60,Bahamas,NA,true
+61,Franz Josef Land,EU,true
+62,Barbados,NA,true
+63,French Guiana,SA,true
+64,Bermuda,NA,true
+65,British Virgin Islands,NA,true
+66,Belize,NA,true
+67,French India,AS,false
+68,Kuwait/Saudi Arabia Neutral Zone,AS,false
+69,Cayman Islands,NA,true
+70,Cuba,NA,true
+71,Galapagos Islands,SA,true
+72,Dominican Republic,NA,true
+74,El Salvador,NA,true
+75,Georgia,AS,true
+76,Guatemala,NA,true
+77,Grenada,NA,true
+78,Haiti,NA,true
+79,Guadeloupe,NA,true
+80,Honduras,NA,true
+81,Germany (deleted),EU,false
+82,Jamaica,NA,true
+84,Martinique,NA,true
+85,"Bonaire, Curacao",SA,false
+86,Nicaragua,NA,true
+88,Panama,NA,true
+89,Turks & Caicos Islands,NA,true
+90,Trinidad & Tobago,SA,true
+91,Aruba,SA,true
+93,Geyser Reef,AF,false
+94,Antigua & Barbuda,NA,true
+95,Dominica,NA,true
+96,Montserrat,NA,true
+97,St. Lucia,NA,true
+98,St. Vincent,NA,true
+99,Glorioso Islands,AF,true
+100,Argentina,SA,true
+101,Goa,AS,false
+102,"Gold Coast, Togoland",AF,false
+103,Guam,OC,true
+104,Bolivia,SA,true
+105,Guantanamo Bay,NA,true
+106,Guernsey,EU,true
+107,Guinea,AF,true
+108,Brazil,SA,true
+109,Guinea-Bissau,AF,true
+110,Hawaii,OC,true
+111,Heard Island,AF,true
+112,Chile,SA,true
+113,Ifni,AF,false
+114,Isle of Man,EU,true
+115,Italian Somaliland,AF,false
+116,Colombia,SA,true
+117,ITU HQ,EU,true
+118,Jan Mayen,EU,true
+119,Java,OC,false
+120,Ecuador,SA,true
+122,Jersey,EU,true
+123,Johnston Island,OC,true
+124,Juan de Nova & Europa,AF,true
+125,Juan Fernandez Islands,SA,true
+126,Kaliningrad,EU,true
+127,Kamaran Islands,AS,false
+128,Karelo-Finnish Republic,EU,false
+129,Guyana,SA,true
+130,Kazakhstan,AS,true
+131,Kerguelen Islands,AF,true
+132,Paraguay,SA,true
+133,Kermadec Islands,OC,true
+134,Kingman Reef,OC,false
+135,Kyrgyzstan,AS,true
+136,Peru,SA,true
+137,South Korea,AS,true
+138,Kure Island,OC,true
+139,Kuria Muria Island,AS,false
+140,Suriname,SA,true
+141,Falkland Islands,SA,true
+142,Lakshadweep Islands,AS,true
+143,Laos,AS,true
+144,Uruguay,SA,true
+145,Latvia,EU,true
+146,Lithuania,EU,true
+147,Lord Howe Island,OC,true
+148,Venezuela,SA,true
+149,Azores,EU,true
+150,Australia,OC,true
+151,Malyj Vysotskij Island,EU,false
+152,Macao,AS,true
+153,Macquarie Island,OC,true
+154,Yemen Arab Republic,AS,false
+155,Malaya,AS,false
+157,Nauru,OC,true
+158,Vanuatu,OC,true
+159,Maldives,AS,true
+160,Tonga,OC,true
+161,Malpelo Island,SA,true
+162,New Caledonia,OC,true
+163,Papua New Guinea,OC,true
+164,Manchuria,AS,false
+165,Mauritius,AF,true
+166,Mariana Islands,OC,true
+167,Market Reef,EU,true
+168,Marshall Islands,OC,true
+169,Mayotte,AF,true
+170,New Zealand,OC,true
+171,Mellish Reef,OC,true
+172,Pitcairn Island,OC,true
+173,Micronesia,OC,true
+174,Midway Island,OC,true
+175,French Polynesia,OC,true
+176,Fiji,OC,true
+177,Minami Torishima,OC,true
+178,Minerva Reef,OC,false
+179,Moldova,EU,true
+180,Mount Athos,EU,true
+181,Mozambique,AF,true
+182,Navassa Island,NA,true
+183,Netherlands Borneo,OC,false
+184,Netherlands New Guinea,OC,false
+185,Solomon Islands,OC,true
+186,"Newfoundland, Labrador",NA,false
+187,Niger,AF,true
+188,Niue,OC,true
+189,Norfolk Island,OC,true
+190,Samoa,OC,true
+191,North Cook Islands,OC,true
+192,Ogasawara,AS,true
+193,Okinawa (Ryukyu Islands),AS,false
+194,Okino Tori-shima,AS,false
+195,Annobon Island,AF,true
+196,Palestine (deleted),AS,false
+197,Palmyra & Jarvis Islands,OC,true
+198,Papua Territory,OC,false
+199,Peter I Island,AN,true
+200,Portuguese Timor,OC,false
+201,Prince Edward & Marion Islands,AF,true
+202,Puerto Rico,NA,true
+203,Andorra,EU,true
+204,Revillagigedo,NA,true
+205,Ascension Island,AF,true
+206,Austria,EU,true
+207,Rodrigues Island,AF,true
+208,Ruanda-Urundi,AF,false
+209,Belgium,EU,true
+210,Saar,EU,false
+211,Sable Island,NA,true
+212,Bulgaria,EU,true
+213,Saint Martin,NA,true
+214,Corsica,EU,true
+215,Cyprus,AS,true
+216,San Andres & Providencia,NA,true
+217,San Felix & San Ambrosio,SA,true
+218,Czechoslovakia,EU,false
+219,Sao Tome & Principe,AF,true
+220,Sarawak,OC,false
+221,Denmark,EU,true
+222,Faroe Islands,EU,true
+223,United Kingdom of Great Britain and Northern Ireland,EU,true
+224,Finland,EU,true
+225,Sardinia,EU,true
+226,Saudi Arabia/Iraq Neutral Zone,AS,false
+227,France,EU,true
+228,Serrana Bank & Roncador Cay,NA,false
+229,German Democratic Republic,EU,false
+230,Germany,EU,true
+231,Sikkim,AS,false
+232,Somalia,AF,true
+233,Gibraltar,EU,true
+234,South Cook Islands,OC,true
+235,South Georgia Island,SA,true
+236,Greece,EU,true
+237,Greenland,NA,true
+238,South Orkney Islands,SA,true
+239,Hungary,EU,true
+240,South Sandwich Islands,SA,true
+241,South Shetland Islands,SA,true
+242,Iceland,EU,true
+243,People's Democratic Republic of Yemen,AS,false
+244,Southern Sudan,AF,false
+245,Ireland,EU,true
+246,Sovereign Military Order of Malta,EU,true
+247,Spratly Islands,AS,true
+248,Italy,EU,true
+249,St. Kitts & Nevis,NA,true
+250,St. Helena,AF,true
+251,Liechtenstein,EU,true
+252,St. Paul Island,NA,true
+253,St. Peter & St. Paul Rocks,SA,true
+254,Luxembourg,EU,true
+255,"St. Maarten, Saba, St. Eustatius",NA,false
+256,Madeira Islands,AF,true
+257,Malta,EU,true
+258,Sumatra,OC,false
+259,Svalbard,EU,true
+260,Monaco,EU,true
+261,Swan Islands,NA,false
+262,Tajikistan,AS,true
+263,Netherlands,EU,true
+264,Tangier,AF,false
+265,Northern Ireland,EU,true
+266,Norway,EU,true
+267,Territory of New Guinea,OC,false
+268,Tibet,AS,false
+269,Poland,EU,true
+270,Tokelau Islands,OC,true
+271,Trieste,EU,false
+272,Portugal,EU,true
+273,Trindade & Martim Vaz Islands,SA,true
+274,Tristan da Cunha & Gough Island,AF,true
+275,Romania,EU,true
+276,Tromelin Island,AF,true
+277,St. Pierre & Miquelon,NA,true
+278,San Marino,EU,true
+279,Scotland,EU,true
+280,Turkmenistan,AS,true
+281,Spain,EU,true
+282,Tuvalu,OC,true
+283,UK Sovereign Base Areas on Cyprus,AS,true
+284,Sweden,EU,true
+285,Virgin Islands,NA,true
+286,Uganda,AF,true
+287,Switzerland,EU,true
+288,Ukraine,EU,true
+289,United Nations HQ,NA,true
+291,United States of America,NA,true
+292,Uzbekistan,AS,true
+293,Vietnam,AS,true
+294,Wales,EU,true
+295,Vatican,EU,true
+296,Serbia,EU,true
+297,Wake Island,OC,true
+298,Wallis & Futuna Islands,OC,true
+299,West Malaysia,AS,true
+301,West Kiribati,OC,true
+302,Western Sahara,AF,true
+303,Willis Island,OC,true
+304,Bahrain,AS,true
+305,Bangladesh,AS,true
+306,Bhutan,AS,true
+307,Zanzibar,AF,false
+308,Costa Rica,NA,true
+309,Myanmar,AS,true
+312,Cambodia,AS,true
+315,Sri Lanka,AS,true
+318,China,AS,true
+321,Hong Kong,AS,true
+324,India,AS,true
+327,Indonesia,OC,true
+330,Iran,AS,true
+333,Iraq,AS,true
+336,Israel,AS,true
+339,Japan,AS,true
+342,Jordan,AS,true
+344,North Korea,AS,true
+345,Brunei Darussalam,OC,true
+348,Kuwait,AS,true
+354,Lebanon,AS,true
+363,Mongolia,AS,true
+369,Nepal,AS,true
+370,Oman,AS,true
+372,Pakistan,AS,true
+375,Philippines,OC,true
+376,Qatar,AS,true
+378,Saudi Arabia,AS,true
+379,Seychelles,AF,true
+381,Singapore,AS,true
+382,Djibouti,AF,true
+384,Syria,AS,true
+386,Taiwan,AS,true
+387,Thailand,AS,true
+390,Turkey,AS,true
+391,United Arab Emirates,AS,true
+400,Algeria,AF,true
+401,Angola,AF,true
+402,Botswana,AF,true
+404,Burundi,AF,true
+406,Cameroon,AF,true
+408,Central African Republic,AF,true
+409,Cabo Verde,AF,true
+410,Chad,AF,true
+411,Comoros,AF,true
+412,Republic of the Congo,AF,true
+414,Democratic Republic of the Congo,AF,true
+416,Benin,AF,true
+420,Gabon,AF,true
+422,Gambia,AF,true
+424,Ghana,AF,true
+428,Cote d'Ivoire,AF,true
+430,Kenya,AF,true
+432,Lesotho,AF,true
+434,Liberia,AF,true
+436,Libya,AF,true
+438,Madagascar,AF,true
+440,Malawi,AF,true
+442,Mali,AF,true
+444,Mauritania,AF,true
+446,Morocco,AF,true
+450,Nigeria,AF,true
+452,Zimbabwe,AF,true
+453,Reunion Island,AF,true
+454,Rwanda,AF,true
+456,Senegal,AF,true
+458,Sierra Leone,AF,true
+460,Rotuma Island,OC,true
+462,South Africa,AF,true
+464,Namibia,AF,true
+466,Sudan,AF,true
+468,Eswatini,AF,true
+470,Tanzania,AF,true
+474,Tunisia,AF,true
+478,Egypt,AF,true
+480,Burkina Faso,AF,true
+482,Zambia,AF,true
+483,Togo,AF,true
+488,Walvis Bay,AF,false
+489,Conway Reef,OC,true
+490,Banaba Island,OC,true
+492,Yemen,AS,true
+493,Penguin Islands,AF,false
+497,Croatia,EU,true
+499,Slovenia,EU,true
+501,Bosnia-Herzegovina,EU,true
+502,North Macedonia,EU,true
+503,Czech Republic,EU,true
+504,Slovak Republic,EU,true
+505,Pratas Island,AS,true
+506,Scarborough Reef,AS,true
+507,Temotu Province,OC,true
+508,Austral Islands,OC,true
+509,Marquesas Islands,OC,true
+510,Palestine,AS,true
+511,Timor-Leste,OC,true
+512,Chesterfield Islands,OC,true
+513,Ducie Island,OC,true
+514,Montenegro,EU,true
+515,Swains Island,OC,true
+516,Saint Barthelemy,NA,true
+517,Curacao,SA,true
+518,Sint Maarten,NA,true
+519,Saba & St. Eustatius,NA,true
+520,Bonaire,SA,true
+521,South Sudan,AF,true
+522,Kosovo,EU,true

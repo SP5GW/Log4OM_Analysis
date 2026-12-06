@@ -1,0 +1,9 @@
+continent,worked_dxcc,lotw_confirmed,lotw_pending,lotw_rate,qrz_confirmed,qrz_pending,qrz_rate
+EU,66,65,1,98.5,64,2,97.0
+AF,59,58,1,98.3,57,2,96.6
+AS,45,45,0,100.0,45,0,100.0
+NA,43,42,1,97.7,42,1,97.7
+SA,21,21,0,100.0,21,0,100.0
+OC,30,28,2,93.3,28,2,93.3
+AN,1,1,0,100.0,1,0,100.0
+Unknown,0,0,0,,0,0,

@@ -1,0 +1,186 @@
+service,band,dxcc,entity_name,continent,callsigns,qso_count,latest_qso_utc
+qrz,160m,7,Albania,EU,"[""ZA/IW2JOP""]",1,2026-11-27 21:32:15Z
+qrz,160m,149,Azores,EU,"[""CU2DX""]",1,2026-11-08 00:25:00Z
+qrz,160m,209,Belgium,EU,"[""ON6JN"", ""ON6LEO""]",2,2026-08-29 21:38:15Z
+qrz,160m,40,Crete,EU,"[""SV9MBH""]",1,2026-09-18 19:07:15Z
+qrz,160m,61,Franz Josef Land,EU,"[""RI1FJL"", ""RI1FJZ""]",3,2026-09-24 21:03:15Z
+qrz,160m,242,Iceland,EU,"[""TF4M""]",1,2026-12-01 19:42:45Z
+qrz,160m,114,Isle of Man,EU,"[""MD0CCE""]",1,2026-10-31 19:17:30Z
+qrz,160m,514,Montenegro,EU,"[""4O7CC""]",2,2026-10-28 19:11:15Z
+qrz,160m,502,North Macedonia,EU,"[""Z35Z""]",1,2026-11-10 21:53:15Z
+qrz,160m,29,Canary Islands,AF,"[""EA8BS""]",1,2026-11-28 22:55:15Z
+qrz,160m,18,Azerbaijan,AS,"[""4J3DJ""]",2,2026-11-14 00:54:45Z
+qrz,160m,75,Georgia,AS,"[""4L7T""]",1,2026-09-21 18:22:30Z
+qrz,160m,135,Kyrgyzstan,AS,"[""EX7CQ""]",1,2026-09-19 17:44:15Z
+qrz,160m,291,United States of America,NA,"[""AC1NU""]",1,2026-09-04 23:32:15Z
+qrz,80m,203,Andorra,EU,"[""C31CT"", ""C31KC""]",2,2026-12-03 22:01:30Z
+qrz,80m,214,Corsica,EU,"[""TK4QP""]",1,2026-10-12 19:38:30Z
+qrz,80m,61,Franz Josef Land,EU,"[""RI1FJL"", ""RI1FJZ""]",2,2026-09-20 17:11:45Z
+qrz,80m,257,Malta,EU,"[""9H6C""]",2,2026-10-11 02:47:45Z
+qrz,80m,260,Monaco,EU,"[""3A2LF""]",1,2026-12-05 22:41:00Z
+qrz,80m,514,Montenegro,EU,"[""4O4DB"", ""4O7CC""]",4,2026-11-01 20:39:15Z
+qrz,80m,32,Ceuta & Melilla,AF,"[""EA9AR""]",1,2026-12-05 19:46:15Z
+qrz,80m,342,Jordan,AS,"[""JY4CI""]",1,2026-11-20 21:40:30Z
+qrz,80m,135,Kyrgyzstan,AS,"[""EX7DY""]",3,2026-11-10 22:07:15Z
+qrz,80m,292,Uzbekistan,AS,"[""UK8FF""]",1,2026-11-28 01:15:00Z
+qrz,80m,293,Vietnam,AS,"[""3W9T""]",1,2026-11-28 23:03:15Z
+qrz,60m,254,Luxembourg,EU,"[""LX1JX""]",1,2026-03-26 21:57:30Z
+qrz,60m,167,Market Reef,EU,"[""OJ0YL""]",1,2026-08-18 19:40:45Z
+qrz,60m,294,Wales,EU,"[""GW3TYI""]",2,2025-12-31 23:15:00Z
+qrz,60m,315,Sri Lanka,AS,"[""4S7AB""]",1,2026-02-06 20:49:15Z
+qrz,60m,1,Canada,NA,"[""VE1YX""]",3,2025-02-19 21:08:00Z
+qrz,40m,203,Andorra,EU,"[""C37N""]",1,2026-09-26 19:21:05Z
+qrz,40m,61,Franz Josef Land,EU,"[""RI1FJL"", ""RI1FJZ""]",4,2026-09-17 20:45:15Z
+qrz,40m,260,Monaco,EU,"[""3A2LF""]",1,2026-11-08 21:27:00Z
+qrz,40m,259,Svalbard,EU,"[""JW5E""]",1,2025-02-16 17:18:00Z
+qrz,40m,404,Burundi,AF,"[""9U1RU""]",1,2025-11-13 20:50:00Z
+qrz,40m,434,Liberia,AF,"[""EL2BG""]",1,2026-10-17 04:01:30Z
+qrz,40m,436,Libya,AF,"[""5A1AL""]",1,2026-08-26 17:44:45Z
+qrz,40m,440,Malawi,AF,"[""7Q5BM""]",1,2026-11-19 21:56:00Z
+qrz,40m,302,Western Sahara,AF,"[""S09F""]",1,2026-03-28 17:14:14Z
+qrz,40m,14,Armenia,AS,"[""EK/RX3DPK""]",1,2026-09-02 05:16:15Z
+qrz,40m,342,Jordan,AS,"[""JY5IB""]",1,2026-09-04 22:34:45Z
+qrz,40m,135,Kyrgyzstan,AS,"[""EX7CQ""]",1,2025-12-26 23:45:00Z
+qrz,40m,363,Mongolia,AS,"[""JT1BV""]",1,2026-09-12 14:59:30Z
+qrz,40m,386,Taiwan,AS,"[""BV2NF""]",1,2026-11-08 21:31:45Z
+qrz,40m,292,Uzbekistan,AS,"[""UK7AL""]",1,2026-09-12 17:29:45Z
+qrz,40m,96,Montserrat,NA,"[""VP2MAA""]",1,2026-07-09 22:42:30Z
+qrz,40m,249,St. Kitts & Nevis,NA,"[""V47NT""]",1,2026-11-23 05:46:45Z
+qrz,40m,520,Bonaire,SA,"[""PJ4K""]",1,2026-10-25 06:33:20Z
+qrz,40m,90,Trinidad & Tobago,SA,"[""9Y4DG""]",1,2026-09-12 02:40:00Z
+qrz,40m,166,Mariana Islands,OC,"[""KH0/KC0W""]",1,2025-06-29 19:06:00Z
+qrz,30m,222,Faroe Islands,EU,"[""OY1R""]",1,2025-10-19 16:56:00Z
+qrz,30m,61,Franz Josef Land,EU,"[""RI1FJL""]",1,2026-08-22 21:35:15Z
+qrz,30m,233,Gibraltar,EU,"[""ZB2CM""]",1,2024-11-10 00:28:00Z
+qrz,30m,251,Liechtenstein,EU,"[""HB040A""]",1,2026-08-29 07:56:00Z
+qrz,30m,409,Cabo Verde,AF,"[""D44TWO""]",1,2026-09-04 21:38:15Z
+qrz,30m,406,Cameroon,AF,"[""TJ1GD""]",1,2026-05-29 21:10:15Z
+qrz,30m,32,Ceuta & Melilla,AF,"[""EA9PB""]",1,2026-07-08 23:08:45Z
+qrz,30m,410,Chad,AF,"[""TT1GD""]",1,2026-06-05 02:39:45Z
+qrz,30m,464,Namibia,AF,"[""V51WH""]",2,2026-09-28 20:29:15Z
+qrz,30m,456,Senegal,AF,"[""6W/IK2HKT""]",1,2026-10-31 19:45:30Z
+qrz,30m,342,Jordan,AS,"[""JY4CI""]",1,2026-09-05 18:01:45Z
+qrz,30m,130,Kazakhstan,AS,"[""UN3QA"", ""UN7EG"", ""UN8DSW""]",5,2026-09-04 19:01:30Z
+qrz,30m,363,Mongolia,AS,"[""JT1BV""]",1,2026-09-12 14:50:30Z
+qrz,30m,372,Pakistan,AS,"[""IU1FHJ/ASGE""]",1,2026-09-23 18:40:15Z
+qrz,30m,381,Singapore,AS,"[""9V1YC""]",1,2026-09-04 23:17:00Z
+qrz,30m,66,Belize,NA,"[""V31MA""]",1,2026-08-22 23:19:30Z
+qrz,30m,96,Montserrat,NA,"[""VP2MAA""]",1,2026-06-17 23:14:00Z
+qrz,30m,249,St. Kitts & Nevis,NA,"[""V4/SP9FIH""]",1,2026-04-02 05:30:15Z
+qrz,30m,90,Trinidad & Tobago,SA,"[""9Y4DG""]",2,2026-09-05 21:29:30Z
+qrz,30m,144,Uruguay,SA,"[""CX1RL""]",2,2026-11-15 03:33:00Z
+qrz,30m,176,Fiji,OC,"[""3D2USU""]",2,2026-11-29 06:22:45Z
+qrz,30m,166,Mariana Islands,OC,"[""KH0N""]",1,2026-09-12 19:23:45Z
+qrz,20m,61,Franz Josef Land,EU,"[""RI1FJL""]",1,2026-08-25 19:56:45Z
+qrz,20m,246,Sovereign Military Order of Malta,EU,"[""1A4F""]",1,2026-04-01 20:07:45Z
+qrz,20m,400,Algeria,AF,"[""7X5CY""]",1,2025-04-03 18:51:00Z
+qrz,20m,24,Bouvet,AF,"[""3Y0K""]",1,2026-03-12 16:21:15Z
+qrz,20m,404,Burundi,AF,"[""9U1RU""]",1,2025-11-11 06:05:00Z
+qrz,20m,406,Cameroon,AF,"[""TJ1GD""]",1,2026-01-07 06:19:45Z
+qrz,20m,32,Ceuta & Melilla,AF,"[""AO90A"", ""EA9PB""]",2,2026-08-28 18:45:16Z
+qrz,20m,410,Chad,AF,"[""TT1GD""]",1,2026-08-19 06:08:45Z
+qrz,20m,181,Mozambique,AF,"[""C91RU""]",1,2026-08-06 19:05:15Z
+qrz,20m,219,Sao Tome & Principe,AF,"[""S9R""]",1,2026-10-17 17:57:15Z
+qrz,20m,462,South Africa,AF,"[""ZS6NL""]",1,2026-07-04 18:33:15Z
+qrz,20m,483,Togo,AF,"[""5V7RU""]",1,2025-11-11 06:03:00Z
+qrz,20m,302,Western Sahara,AF,"[""S01WS"", ""S09S""]",2,2026-06-19 16:44:15Z
+qrz,20m,482,Zambia,AF,"[""9J2FI""]",1,2025-08-28 20:35:00Z
+qrz,20m,452,Zimbabwe,AF,"[""Z2CG""]",1,2026-09-27 19:20:53Z
+qrz,20m,304,Bahrain,AS,"[""A91GCC""]",2,2026-05-24 20:29:00Z
+qrz,20m,305,Bangladesh,AS,"[""S2TW""]",1,2024-10-27 16:29:00Z
+qrz,20m,321,Hong Kong,AS,"[""VR2WAA""]",1,2026-04-04 18:22:03Z
+qrz,20m,363,Mongolia,AS,"[""JT1CO""]",1,2024-05-07 21:18:00Z
+qrz,20m,60,Bahamas,NA,"[""C6AZB""]",1,2026-09-03 23:03:45Z
+qrz,20m,62,Barbados,NA,"[""8P6ET""]",1,2024-08-17 22:41:00Z
+qrz,20m,69,Cayman Islands,NA,"[""ZF2OO""]",1,2026-05-16 21:46:45Z
+qrz,20m,516,Saint Barthelemy,NA,"[""FJ/DK6AS""]",1,2025-02-27 19:51:00Z
+qrz,20m,249,St. Kitts & Nevis,NA,"[""V4/SP9FIH""]",1,2026-04-12 09:56:45Z
+qrz,20m,91,Aruba,SA,"[""P43A""]",1,2025-01-02 21:05:00Z
+qrz,20m,234,South Cook Islands,OC,"[""E5OG""]",1,2025-04-26 18:03:00Z
+qrz,17m,503,Czech Republic,EU,"[""OK1OA"", ""OK24YOTA""]",2,2024-12-25 14:39:00Z
+qrz,17m,61,Franz Josef Land,EU,"[""RI1FJL""]",1,2026-08-24 05:22:15Z
+qrz,17m,126,Kaliningrad,EU,"[""RN2F""]",1,2026-06-12 18:36:45Z
+qrz,17m,522,Kosovo,EU,"[""Z62NS""]",1,2024-06-10 20:43:00Z
+qrz,17m,146,Lithuania,EU,"[""LY3PW"", ""LY5A""]",2,2026-11-07 09:30:45Z
+qrz,17m,504,Slovak Republic,EU,"[""OM3DX""]",1,2026-09-13 16:14:15Z
+qrz,17m,205,Ascension Island,AF,"[""ZD8GB""]",1,2026-09-06 19:29:45Z
+qrz,17m,409,Cabo Verde,AF,"[""D4UM""]",1,2024-08-23 20:28:00Z
+qrz,17m,406,Cameroon,AF,"[""TJ1GD""]",1,2026-05-29 14:50:30Z
+qrz,17m,408,Central African Republic,AF,"[""TL8GD""]",1,2026-06-07 12:11:45Z
+qrz,17m,414,Democratic Republic of the Congo,AF,"[""9T0MD""]",2,2026-10-11 16:29:46Z
+qrz,17m,379,Seychelles,AF,"[""S79/DL2SBY"", ""S79VU""]",2,2026-09-11 17:00:15Z
+qrz,17m,302,Western Sahara,AF,"[""S01WS""]",1,2026-12-06 09:30:11Z
+qrz,17m,14,Armenia,AS,"[""EK1KE""]",1,2025-09-12 17:24:00Z
+qrz,17m,135,Kyrgyzstan,AS,"[""EX8MCD""]",1,2026-04-18 09:56:00Z
+qrz,17m,292,Uzbekistan,AS,"[""UK8IF"", ""UK8UA""]",2,2024-10-12 14:36:00Z
+qrz,17m,86,Nicaragua,NA,"[""YN7DS""]",1,2025-05-09 19:47:00Z
+qrz,17m,31,Central Kiribati,OC,"[""T31TTT""]",1,2026-05-29 14:45:30Z
+qrz,17m,35,Christmas Island,OC,"[""VK9XY""]",2,2026-11-22 09:52:15Z
+qrz,17m,188,Niue,OC,"[""E6AD""]",1,2025-10-18 11:47:00Z
+qrz,17m,298,Wallis & Futuna Islands,OC,"[""FW1P""]",1,2026-10-13 07:11:30Z
+qrz,15m,61,Franz Josef Land,EU,"[""RI1FJL""]",1,2026-08-23 17:31:45Z
+qrz,15m,239,Hungary,EU,"[""HA1WQ"", ""HG0HQ""]",2,2026-07-11 18:08:16Z
+qrz,15m,522,Kosovo,EU,"[""Z62NS""]",1,2024-12-24 13:49:00Z
+qrz,15m,145,Latvia,EU,"[""YL3CW""]",1,2024-07-20 07:34:00Z
+qrz,15m,514,Montenegro,EU,"[""4O4DB""]",2,2024-06-12 20:49:00Z
+qrz,15m,278,San Marino,EU,"[""T70A"", ""T77RN"", ""T7OA""]",3,2025-09-07 07:47:00Z
+qrz,15m,205,Ascension Island,AF,"[""ZD8GB""]",1,2026-09-06 16:39:45Z
+qrz,15m,480,Burkina Faso,AF,"[""XT2MAX""]",2,2026-01-11 15:11:08Z
+qrz,15m,450,Nigeria,AF,"[""5N9DTG""]",1,2025-02-26 17:53:00Z
+qrz,15m,219,Sao Tome & Principe,AF,"[""S9R""]",1,2026-10-18 12:25:15Z
+qrz,15m,483,Togo,AF,"[""5V7RU""]",1,2025-11-16 09:14:00Z
+qrz,15m,304,Bahrain,AS,"[""A91WTIS""]",1,2026-05-17 10:24:00Z
+qrz,15m,330,Iran,AS,"[""EP2LMA""]",1,2024-05-26 17:44:00Z
+qrz,15m,135,Kyrgyzstan,AS,"[""EX7CQ"", ""EX8ABR"", ""EX9A""]",4,2026-10-24 12:18:52Z
+qrz,15m,262,Tajikistan,AS,"[""EY7AD""]",1,2025-10-28 11:02:00Z
+qrz,15m,292,Uzbekistan,AS,"[""UK9AA""]",1,2025-10-26 11:10:00Z
+qrz,15m,141,Falkland Islands,SA,"[""VP8LP""]",2,2025-05-03 18:58:00Z
+qrz,15m,140,Suriname,SA,"[""PZ5RA""]",1,2025-04-30 17:53:00Z
+qrz,15m,90,Trinidad & Tobago,SA,"[""9Y4DG""]",1,2026-09-03 17:38:30Z
+qrz,12m,203,Andorra,EU,"[""C31KC""]",1,2026-12-04 09:15:30Z
+qrz,12m,501,Bosnia-Herzegovina,EU,"[""E75W""]",1,2026-10-05 17:12:45Z
+qrz,12m,503,Czech Republic,EU,"[""OK4HM""]",1,2026-02-28 11:46:30Z
+qrz,12m,54,European Russia,EU,"[""UI6A""]",1,2024-10-13 11:12:00Z
+qrz,12m,61,Franz Josef Land,EU,"[""RI1FJL""]",1,2026-08-27 18:27:45Z
+qrz,12m,233,Gibraltar,EU,"[""ZB2MD""]",1,2026-02-22 17:06:45Z
+qrz,12m,146,Lithuania,EU,"[""LY7T""]",1,2026-10-18 10:22:30Z
+qrz,12m,263,Netherlands,EU,"[""PE1ARS""]",2,2025-07-19 08:57:00Z
+qrz,12m,478,Egypt,AF,"[""SU3YM""]",1,2026-10-10 15:37:15Z
+qrz,12m,432,Lesotho,AF,"[""7P8GE""]",1,2026-10-18 12:35:45Z
+qrz,12m,181,Mozambique,AF,"[""C91RU""]",1,2026-07-25 12:35:45Z
+qrz,12m,219,Sao Tome & Principe,AF,"[""S9R""]",1,2026-10-18 12:30:15Z
+qrz,12m,232,Somalia,AF,"[""6O3T""]",2,2025-11-01 09:48:00Z
+qrz,12m,15,Asiatic Russia,AS,"[""RY9W""]",1,2024-09-22 09:45:00Z
+qrz,12m,324,India,AS,"[""VU2KPH""]",2,2026-11-21 08:24:45Z
+qrz,12m,159,Maldives,AS,"[""8Q7ZW""]",1,2026-03-06 08:23:45Z
+qrz,12m,369,Nepal,AS,"[""9N7NQ""]",1,2024-09-22 14:48:00Z
+qrz,12m,315,Sri Lanka,AS,"[""4S7AB""]",1,2024-12-28 09:22:00Z
+qrz,12m,516,Saint Barthelemy,NA,"[""FJ/DK6AS""]",1,2025-03-02 14:58:00Z
+qrz,12m,31,Central Kiribati,OC,"[""T31TTT""]",1,2026-05-03 11:51:15Z
+qrz,12m,35,Christmas Island,OC,"[""VK9XY""]",1,2026-11-29 07:01:45Z
+qrz,12m,375,Philippines,OC,"[""DU3GT""]",1,2025-12-24 11:28:00Z
+qrz,10m,146,Lithuania,EU,"[""LY3PW""]",1,2026-11-28 13:54:15Z
+qrz,10m,400,Algeria,AF,"[""7R1N"", ""7X2VFK""]",2,2025-12-14 12:53:00Z
+qrz,10m,404,Burundi,AF,"[""9U1RU""]",1,2025-11-09 06:28:00Z
+qrz,10m,53,Ethiopia,AF,"[""ET3AA""]",1,2026-02-08 14:09:52Z
+qrz,10m,424,Ghana,AF,"[""9G5AR""]",1,2026-03-15 10:57:45Z
+qrz,10m,181,Mozambique,AF,"[""C91RU""]",1,2026-09-06 12:02:15Z
+qrz,10m,219,Sao Tome & Principe,AF,"[""S9R""]",2,2026-10-18 09:52:45Z
+qrz,10m,321,Hong Kong,AS,"[""VR2CO""]",1,2026-11-07 09:16:00Z
+qrz,10m,152,Macao,AS,"[""XX9RF""]",1,2026-02-15 10:43:30Z
+qrz,10m,292,Uzbekistan,AS,"[""UK9AA""]",1,2024-10-27 09:49:00Z
+qrz,10m,293,Vietnam,AS,"[""XV9T""]",1,2026-02-08 08:46:01Z
+qrz,10m,84,Martinique,NA,"[""TO2M""]",1,2025-10-26 15:28:00Z
+qrz,10m,213,Saint Martin,NA,"[""TO9W""]",1,2026-12-05 14:13:00Z
+qrz,10m,140,Suriname,SA,"[""PZ5RA""]",2,2025-09-28 13:45:00Z
+qrz,10m,90,Trinidad & Tobago,SA,"[""9Y4DG""]",1,2026-01-17 11:41:00Z
+qrz,10m,176,Fiji,OC,"[""3D2USU""]",1,2025-09-20 09:26:00Z
+qrz,10m,166,Mariana Islands,OC,"[""KH0/KC0W""]",1,2026-01-01 09:34:00Z
+qrz,6m,5,Aland Islands,EU,"[""OH0Z""]",1,2026-06-28 17:22:49Z
+qrz,6m,222,Faroe Islands,EU,"[""OY9JD""]",1,2026-07-25 12:39:15Z
+qrz,6m,514,Montenegro,EU,"[""4O5JD""]",1,2026-07-26 19:13:45Z
+qrz,6m,32,Ceuta & Melilla,AF,"[""EA9RY""]",1,2026-07-17 19:04:00Z
+qrz,6m,215,Cyprus,AS,"[""5B4AMM"", ""5B4AMX""]",2,2026-07-17 17:39:00Z
+qrz,6m,348,Kuwait,AS,"[""9K2GR""]",1,2026-06-27 10:08:00Z
+qrz,6m,292,Uzbekistan,AS,"[""UK8FF""]",1,2026-06-28 17:35:30Z
+qrz,2m,27,Belarus,EU,"[""EU3AB""]",1,2024-02-17 13:50:00Z

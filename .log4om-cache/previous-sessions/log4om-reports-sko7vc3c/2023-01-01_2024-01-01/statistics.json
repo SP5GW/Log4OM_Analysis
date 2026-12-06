@@ -1,0 +1,1396 @@
+{
+  "data_quality": {
+    "counts": {
+      "conflicting_dxcc_continents": 0,
+      "dxcc_codes_absent_from_reference": 0
+    },
+    "details": {
+      "conflicting_dxcc_continents": {},
+      "invalid_date_qsos_excluded_from_period_views": 0,
+      "provisional_continent_assignments": false,
+      "reference_eligibility_assumed_verified_by_user": true,
+      "unrecognized_bands": []
+    }
+  },
+  "kpis": {
+    "annual_comparable_growth_pct": null,
+    "lotw_confirmed_challenge_pairs": 0,
+    "lotw_confirmed_dxcc": 1,
+    "lotw_confirmed_qsos": 12,
+    "lotw_dxcc_efficiency": 50.0,
+    "lotw_pending_challenge_pairs": 0,
+    "lotw_pending_dxcc": 1,
+    "lotw_qso_rate": 25.0,
+    "lotw_unconfirmed_qsos": 36,
+    "previous_comparable_qsos": null,
+    "qrz_confirmed_challenge_pairs": 0,
+    "qrz_confirmed_dxcc": 2,
+    "qrz_confirmed_qsos": 28,
+    "qrz_dxcc_efficiency": 100.0,
+    "qrz_pending_challenge_pairs": 0,
+    "qrz_pending_dxcc": 0,
+    "qrz_qso_rate": 58.3,
+    "qrz_unconfirmed_qsos": 20,
+    "total_qsos": 48,
+    "worked_challenge_pairs": 0,
+    "worked_dxcc": 2,
+    "ytd_qsos": 0
+  },
+  "metadata": {
+    "analytics_version": "1.4.1",
+    "confirmation_semantics": "Operational inference: service CT with R=Yes; not official award credit",
+    "cutoff_utc": "2026-12-06 00:00:00Z",
+    "filters": {
+      "bands": null,
+      "end_utc": "2024-01-02 00:00:00Z",
+      "modes": null,
+      "start_utc": "2023-01-01 00:00:00Z"
+    },
+    "qso_date_bounds": {
+      "newest": "2026-12-05 14:50:45Z",
+      "oldest": "2023-09-09 18:45:00Z"
+    },
+    "reference_filename": "DXCC_ENTITIES.csv",
+    "reference_sha256": "188696b92b47c9764a8a46daecf7befe83d3b4c9ff9a2c0b21b184939b1ed974",
+    "selected_end_date": "2024-01-01",
+    "snapshot_sha256": "62ce812a92a50865d10db0b3adc6de73f6a62f48ee600f7ac2a78c7ec4fcb1c9",
+    "source_database": "SP5GW_QRZ_BASED_06012026.SQLite",
+    "station_callsigns": [
+      "SP5GW"
+    ]
+  },
+  "tables": {
+    "CONTINENT-BAND": [
+      {
+        "band": "2m",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "70cm",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "qrz_confirmed": 2
+      }
+    ],
+    "CUMULATIVE-CONFIRMED-CONTINENT": [
+      {
+        "band": null,
+        "continent": "EU",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": null,
+        "continent": "EU",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": null,
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2023-11",
+        "qrz_confirmed": 2
+      },
+      {
+        "band": null,
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2023-12",
+        "qrz_confirmed": 2
+      },
+      {
+        "band": null,
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2024-01",
+        "qrz_confirmed": 2
+      },
+      {
+        "band": null,
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": null,
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "EU",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "2m",
+        "continent": "EU",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "2m",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2023-11",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "2m",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2023-12",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "2m",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2024-01",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "2m",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "2m",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "EU",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "70cm",
+        "continent": "EU",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 1
+      },
+      {
+        "band": "70cm",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2023-11",
+        "qrz_confirmed": 2
+      },
+      {
+        "band": "70cm",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2023-12",
+        "qrz_confirmed": 2
+      },
+      {
+        "band": "70cm",
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "month": "2024-01",
+        "qrz_confirmed": 2
+      },
+      {
+        "band": "70cm",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-09",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-10",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-11",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2023-12",
+        "qrz_confirmed": 0
+      },
+      {
+        "band": "70cm",
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "month": "2024-01",
+        "qrz_confirmed": 0
+      }
+    ],
+    "CUMULATIVE-DXCC": [
+      {
+        "month": "2023-09",
+        "worked_dxcc": 1
+      },
+      {
+        "month": "2023-10",
+        "worked_dxcc": 1
+      },
+      {
+        "month": "2023-11",
+        "worked_dxcc": 2
+      },
+      {
+        "month": "2023-12",
+        "worked_dxcc": 2
+      },
+      {
+        "month": "2024-01",
+        "worked_dxcc": 2
+      }
+    ],
+    "CUMULATIVE-QSOS": [
+      {
+        "month": "2023-09",
+        "qsos": 13
+      },
+      {
+        "month": "2023-10",
+        "qsos": 14
+      },
+      {
+        "month": "2023-11",
+        "qsos": 29
+      },
+      {
+        "month": "2023-12",
+        "qsos": 48
+      },
+      {
+        "month": "2024-01",
+        "qsos": 48
+      }
+    ],
+    "TABLE-001": [
+      {
+        "callsigns": [
+          "SA0PRJ"
+        ],
+        "continent": "EU",
+        "dxcc": 284,
+        "entity_name": "Sweden",
+        "latest_qso_utc": "2023-11-04 14:14:00Z",
+        "qso_count": 1
+      }
+    ],
+    "TABLE-002": [],
+    "TABLE-003": [
+      {
+        "continent": "EU",
+        "dxcc": 284,
+        "entity_name": "Sweden",
+        "lotw_status": "Pending",
+        "qrz_status": "Confirmed"
+      }
+    ],
+    "TABLE-004": [
+      {
+        "annual_comparable_growth_pct": null,
+        "lotw_confirmed_challenge_pairs": 0,
+        "lotw_confirmed_dxcc": 1,
+        "lotw_confirmed_qsos": 12,
+        "lotw_dxcc_efficiency": 50.0,
+        "lotw_pending_challenge_pairs": 0,
+        "lotw_pending_dxcc": 1,
+        "lotw_qso_rate": 25.0,
+        "lotw_unconfirmed_qsos": 36,
+        "previous_comparable_qsos": null,
+        "qrz_confirmed_challenge_pairs": 0,
+        "qrz_confirmed_dxcc": 2,
+        "qrz_confirmed_qsos": 28,
+        "qrz_dxcc_efficiency": 100.0,
+        "qrz_pending_challenge_pairs": 0,
+        "qrz_pending_dxcc": 0,
+        "qrz_qso_rate": 58.3,
+        "qrz_unconfirmed_qsos": 20,
+        "total_qsos": 48,
+        "worked_challenge_pairs": 0,
+        "worked_dxcc": 2,
+        "ytd_qsos": 0
+      }
+    ],
+    "TABLE-005": [
+      {
+        "growth_vs_previous_full_year_pct": null,
+        "lotw_confirmed": 12,
+        "lotw_rate": 25.0,
+        "partial": false,
+        "qrz_confirmed": 28,
+        "qrz_rate": 58.3,
+        "qsos": 48,
+        "year": 2023
+      }
+    ],
+    "TABLE-006": [
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-01",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-02",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-03",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-04",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-05",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-06",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-07",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": null,
+        "month": "2023-08",
+        "qrz_confirmed": 0,
+        "qrz_rate": null,
+        "qsos": 0
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": 0.0,
+        "month": "2023-09",
+        "qrz_confirmed": 4,
+        "qrz_rate": 30.8,
+        "qsos": 13
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": 0.0,
+        "month": "2023-10",
+        "qrz_confirmed": 1,
+        "qrz_rate": 100.0,
+        "qsos": 1
+      },
+      {
+        "lotw_confirmed": 3,
+        "lotw_rate": 20.0,
+        "month": "2023-11",
+        "qrz_confirmed": 11,
+        "qrz_rate": 73.3,
+        "qsos": 15
+      },
+      {
+        "lotw_confirmed": 9,
+        "lotw_rate": 47.4,
+        "month": "2023-12",
+        "qrz_confirmed": 12,
+        "qrz_rate": 63.2,
+        "qsos": 19
+      }
+    ],
+    "TABLE-007": [
+      {
+        "confirmed": 12,
+        "pending": 36,
+        "rate": 25.0,
+        "service": "lotw",
+        "total_qsos": 48,
+        "unknown_status": 0
+      },
+      {
+        "confirmed": 28,
+        "pending": 20,
+        "rate": 58.3,
+        "service": "qrz",
+        "total_qsos": 48,
+        "unknown_status": 0
+      }
+    ],
+    "TABLE-008": [
+      {
+        "band": "2m",
+        "lotw_confirmed": 11,
+        "lotw_rate": 28.9,
+        "qrz_confirmed": 24,
+        "qrz_rate": 63.2,
+        "qsos": 38
+      },
+      {
+        "band": "70cm",
+        "lotw_confirmed": 1,
+        "lotw_rate": 10.0,
+        "qrz_confirmed": 4,
+        "qrz_rate": 40.0,
+        "qsos": 10
+      }
+    ],
+    "TABLE-009": [
+      {
+        "band": "2m",
+        "lotw_confirmed": 1,
+        "lotw_pending": 0,
+        "lotw_rate": 100.0,
+        "qrz_confirmed": 1,
+        "qrz_pending": 0,
+        "qrz_rate": 100.0,
+        "worked_dxcc": 1
+      },
+      {
+        "band": "70cm",
+        "lotw_confirmed": 1,
+        "lotw_pending": 1,
+        "lotw_rate": 50.0,
+        "qrz_confirmed": 2,
+        "qrz_pending": 0,
+        "qrz_rate": 100.0,
+        "worked_dxcc": 2
+      }
+    ],
+    "TABLE-010": [
+      {
+        "lotw_confirmed": 12,
+        "lotw_rate": 26.7,
+        "mode": "FM",
+        "qrz_confirmed": 27,
+        "qrz_rate": 60.0,
+        "qsos": 45
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": 0.0,
+        "mode": "DMR",
+        "qrz_confirmed": 1,
+        "qrz_rate": 50.0,
+        "qsos": 2
+      },
+      {
+        "lotw_confirmed": 0,
+        "lotw_rate": 0.0,
+        "mode": "SSTV",
+        "qrz_confirmed": 0,
+        "qrz_rate": 0.0,
+        "qsos": 1
+      }
+    ],
+    "TABLE-011": [
+      {
+        "continent": "EU",
+        "lotw_confirmed": 1,
+        "lotw_pending": 1,
+        "lotw_rate": 50.0,
+        "qrz_confirmed": 2,
+        "qrz_pending": 0,
+        "qrz_rate": 100.0,
+        "worked_dxcc": 2
+      },
+      {
+        "continent": "AF",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      },
+      {
+        "continent": "AS",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      },
+      {
+        "continent": "NA",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      },
+      {
+        "continent": "SA",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      },
+      {
+        "continent": "OC",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      },
+      {
+        "continent": "AN",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      },
+      {
+        "continent": "Unknown",
+        "lotw_confirmed": 0,
+        "lotw_pending": 0,
+        "lotw_rate": null,
+        "qrz_confirmed": 0,
+        "qrz_pending": 0,
+        "qrz_rate": null,
+        "worked_dxcc": 0
+      }
+    ],
+    "TABLE-012": [
+      {
+        "continent": "EU",
+        "eligible_total": 68,
+        "lotw_confirmed": 1,
+        "lotw_coverage_rate": 1.5,
+        "lotw_missing": 67,
+        "qrz_confirmed": 2,
+        "qrz_coverage_rate": 2.9,
+        "qrz_missing": 66
+      },
+      {
+        "continent": "AF",
+        "eligible_total": 76,
+        "lotw_confirmed": 0,
+        "lotw_coverage_rate": 0.0,
+        "lotw_missing": 76,
+        "qrz_confirmed": 0,
+        "qrz_coverage_rate": 0.0,
+        "qrz_missing": 76
+      },
+      {
+        "continent": "AS",
+        "eligible_total": 55,
+        "lotw_confirmed": 0,
+        "lotw_coverage_rate": 0.0,
+        "lotw_missing": 55,
+        "qrz_confirmed": 0,
+        "qrz_coverage_rate": 0.0,
+        "qrz_missing": 55
+      },
+      {
+        "continent": "NA",
+        "eligible_total": 50,
+        "lotw_confirmed": 0,
+        "lotw_coverage_rate": 0.0,
+        "lotw_missing": 50,
+        "qrz_confirmed": 0,
+        "qrz_coverage_rate": 0.0,
+        "qrz_missing": 50
+      },
+      {
+        "continent": "SA",
+        "eligible_total": 30,
+        "lotw_confirmed": 0,
+        "lotw_coverage_rate": 0.0,
+        "lotw_missing": 30,
+        "qrz_confirmed": 0,
+        "qrz_coverage_rate": 0.0,
+        "qrz_missing": 30
+      },
+      {
+        "continent": "OC",
+        "eligible_total": 59,
+        "lotw_confirmed": 0,
+        "lotw_coverage_rate": 0.0,
+        "lotw_missing": 59,
+        "qrz_confirmed": 0,
+        "qrz_coverage_rate": 0.0,
+        "qrz_missing": 59
+      },
+      {
+        "continent": "AN",
+        "eligible_total": 2,
+        "lotw_confirmed": 0,
+        "lotw_coverage_rate": 0.0,
+        "lotw_missing": 2,
+        "qrz_confirmed": 0,
+        "qrz_coverage_rate": 0.0,
+        "qrz_missing": 2
+      }
+    ],
+    "TABLE-013": {
+      "lotw": [
+        {
+          "band": "70cm",
+          "callsigns": [
+            "SA0PRJ"
+          ],
+          "continent": "EU",
+          "dxcc": 284,
+          "entity_name": "Sweden",
+          "latest_qso_utc": "2023-11-04 14:14:00Z",
+          "qso_count": 1,
+          "service": "lotw"
+        }
+      ],
+      "qrz": []
+    },
+    "TABLE-014": [
+      {
+        "conflicting_dxcc_continents": 0,
+        "dxcc_codes_absent_from_reference": 0
+      }
+    ]
+  },
+  "unavailable": {
+    "EXT-001": "First-ever historical reference implementation deferred",
+    "EXT-002": "First-ever band-entity history extension deferred",
+    "EXT-003": "First-ever DX efficiency extension deferred",
+    "EXT-004": "Confirmation receipt-date/timezone semantics not validated",
+    "EXT-005": "Historical confirmation state unavailable",
+    "EXT-006": "Operating hour extension deferred",
+    "EXT-007": "Seasonal activity extension deferred",
+    "EXT-008": "Geographic activity extension deferred",
+    "EXT-009": "Distance unit/field validation outstanding",
+    "EXT-010": "Antenna classification and causality not validated",
+    "EXT-011": "QRZ award rules not supplied"
+  }
+}
