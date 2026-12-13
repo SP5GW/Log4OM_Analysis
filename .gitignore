@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+/.log4om-cache/
+/.log4om-mpl-cache/
+/log4om-snapshot-*/
+/tmp5mt0qlnh/
+/data/
+/output/
+/dist/

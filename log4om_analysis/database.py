@@ -7,6 +7,9 @@ from contextlib import closing
 from pathlib import Path
 
 
+QUERIES_PATH = Path(__file__).with_name('queries.sql')
+
+
 def stable_hash(path: str | Path) -> str:
     digest = hashlib.sha256()
     with open(path, 'rb') as file:
@@ -39,7 +42,7 @@ def read_snapshot(database: str | Path) -> tuple[str, str, list[sqlite3.Row], li
         db = sqlite3.connect(snapshot.as_uri() + '?mode=ro', uri=True)
         db.row_factory = sqlite3.Row
         try:
-            sql = Path(__file__).with_name('queries.sql').read_text(encoding='utf-8')
+            sql = QUERIES_PATH.read_text(encoding='utf-8')
             records = db.execute(sql).fetchall()
             columns = {row['name'].lower() for row in db.execute('PRAGMA table_info(Log)')}
             station_callsigns = []

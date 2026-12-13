@@ -5,7 +5,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from database import stable_hash
+from log4om_analysis.database import stable_hash
 from prepare_snapshot import active_logbook, prepare_snapshot, snapshot_origin
 
 

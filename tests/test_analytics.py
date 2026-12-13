@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from analytics import analyze, analyze_latest, annual_activity, load_cohort, parse_services
+from log4om_analysis.analytics import analyze, analyze_latest, annual_activity, load_cohort, parse_services
 from tools import get_confirmation_summary, get_data_quality, get_dxcc_analysis, get_qso_activity, get_station_overview
 
 class AnalyticsTests(unittest.TestCase):

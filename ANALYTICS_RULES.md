@@ -2,7 +2,7 @@
 
 The authoritative metric specification is `REQUIREMENTS.md`. Engine version `1.5.0`.
 
-The report and the analytical tools share these calculation rules through `analytics.py`. See `ARCHITECTURE.md` and `TOOLS.md` for invocation details.
+The report and the analytical tools share these calculation rules through `log4om_analysis/analytics.py`. See `ARCHITECTURE.md` and `TOOLS.md` for invocation details.
 
 - Source: a consistent SQLite snapshot created through SQLite backup from a read-only connection; all source reads are SELECT-only. The backup hash is recorded.
 - QSO counts: each Log row exactly once. Cutoff and date range are UTC, inclusive start/exclusive end. Missing or invalid dates reconcile in the all-time cohort but not date-filtered cohorts.

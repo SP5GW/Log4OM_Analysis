@@ -1,5 +1,6 @@
 service,band,dxcc,entity_name,continent,callsigns,qso_count,latest_qso_utc
 lotw,160m,7,Albania,EU,"[""ZA/IW2JOP""]",1,2026-11-27 21:32:15Z
+lotw,160m,222,Faroe Islands,EU,"[""OY9JD""]",1,2026-12-09 21:42:30Z
 lotw,160m,167,Market Reef,EU,"[""OJ0Z""]",1,2026-06-04 19:16:15Z
 lotw,160m,514,Montenegro,EU,"[""4O7CC""]",2,2026-10-28 19:11:15Z
 lotw,160m,272,Portugal,EU,"[""CT2GQA""]",1,2026-12-05 00:33:45Z
@@ -7,11 +8,11 @@ lotw,160m,29,Canary Islands,AF,"[""EA8BS""]",1,2026-11-28 22:55:15Z
 lotw,160m,75,Georgia,AS,"[""4L7T""]",1,2026-09-21 18:22:30Z
 lotw,160m,135,Kyrgyzstan,AS,"[""EX7CQ""]",1,2026-09-19 17:44:15Z
 lotw,160m,291,United States of America,NA,"[""AC1NU""]",1,2026-09-04 23:32:15Z
-lotw,80m,203,Andorra,EU,"[""C31CT"", ""C31KC""]",2,2026-12-03 22:01:30Z
 lotw,80m,214,Corsica,EU,"[""TK4QP""]",1,2026-10-12 19:38:30Z
 lotw,80m,257,Malta,EU,"[""9H6C""]",2,2026-10-11 02:47:45Z
 lotw,80m,514,Montenegro,EU,"[""4O4DB"", ""4O7CC""]",4,2026-11-01 20:39:15Z
 lotw,80m,401,Angola,AF,"[""D2UY""]",1,2026-08-22 22:10:45Z
+lotw,80m,32,Ceuta & Melilla,AF,"[""EA9AR""]",1,2026-12-05 19:46:15Z
 lotw,80m,14,Armenia,AS,"[""EK/RX3DPK""]",1,2026-11-28 00:30:45Z
 lotw,80m,330,Iran,AS,"[""EP2AES""]",1,2026-11-28 00:54:30Z
 lotw,80m,135,Kyrgyzstan,AS,"[""EX7DY""]",3,2026-11-10 22:07:15Z
@@ -28,6 +29,8 @@ lotw,40m,254,Luxembourg,EU,"[""LX1RFJ""]",1,2026-04-10 19:51:30Z
 lotw,40m,259,Svalbard,EU,"[""JW5E""]",1,2025-02-16 17:18:00Z
 lotw,40m,400,Algeria,AF,"[""7X2RF""]",1,2025-01-11 19:39:00Z
 lotw,40m,404,Burundi,AF,"[""9U1RU""]",1,2025-11-13 20:50:00Z
+lotw,40m,408,Central African Republic,AF,"[""TL8GD""]",1,2026-12-07 21:52:15Z
+lotw,40m,410,Chad,AF,"[""TT1GD""]",1,2026-12-08 21:05:00Z
 lotw,40m,434,Liberia,AF,"[""EL2BG""]",1,2026-10-17 04:01:30Z
 lotw,40m,436,Libya,AF,"[""5A1AL""]",1,2026-08-26 17:44:45Z
 lotw,40m,440,Malawi,AF,"[""7Q5BM""]",1,2026-11-19 21:56:00Z
@@ -102,6 +105,7 @@ lotw,17m,29,Canary Islands,AF,"[""EA8CPE"", ""EG8WW""]",2,2026-04-08 17:38:30Z
 lotw,17m,408,Central African Republic,AF,"[""TL8GD""]",1,2026-06-07 12:11:45Z
 lotw,17m,414,Democratic Republic of the Congo,AF,"[""9T0MD""]",2,2026-10-11 16:29:46Z
 lotw,17m,464,Namibia,AF,"[""V51CO""]",1,2024-11-03 16:56:00Z
+lotw,17m,302,Western Sahara,AF,"[""S01WS""]",1,2026-12-06 09:30:11Z
 lotw,17m,14,Armenia,AS,"[""EK1KE""]",1,2025-09-12 17:24:00Z
 lotw,17m,135,Kyrgyzstan,AS,"[""EX8MCD""]",1,2026-04-18 09:56:00Z
 lotw,17m,370,Oman,AS,"[""A43WWA""]",1,2026-01-17 10:11:45Z
@@ -180,7 +184,6 @@ lotw,10m,292,Uzbekistan,AS,"[""UK9AA""]",1,2024-10-27 09:49:00Z
 lotw,10m,293,Vietnam,AS,"[""XV9T""]",1,2026-02-08 08:46:01Z
 lotw,10m,299,West Malaysia,AS,"[""9M2DA""]",1,2026-10-11 08:10:00Z
 lotw,10m,79,Guadeloupe,NA,"[""FG5FI""]",1,2024-10-12 15:09:00Z
-lotw,10m,213,Saint Martin,NA,"[""TO9W""]",1,2026-12-05 14:13:00Z
 lotw,10m,140,Suriname,SA,"[""PZ5RA""]",2,2025-09-28 13:45:00Z
 lotw,10m,90,Trinidad & Tobago,SA,"[""9Y4DG""]",1,2026-01-17 11:41:00Z
 lotw,10m,176,Fiji,OC,"[""3D2USU""]",1,2025-09-20 09:26:00Z

@@ -9,7 +9,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
-from database import backup_database, stable_hash
+from log4om_analysis.database import QUERIES_PATH, backup_database, stable_hash
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -88,7 +88,7 @@ def prepare_snapshot(source: Path, data_directory: Path) -> dict[str, str]:
             if db.execute('PRAGMA quick_check').fetchall() != [('ok',)]:
                 raise ValueError('The SQLite snapshot failed its integrity check.')
             # Validate the same projection the analytics engine reads, even for an empty log.
-            sql = (PROJECT_ROOT / 'queries.sql').read_text(encoding='utf-8').rstrip().removesuffix(';')
+            sql = QUERIES_PATH.read_text(encoding='utf-8').rstrip().removesuffix(';')
             db.execute(f'SELECT * FROM ({sql}\n) LIMIT 0')
         digest = stable_hash(staging)
         created = datetime.now(timezone.utc)

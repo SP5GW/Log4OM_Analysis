@@ -3,13 +3,16 @@
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RELEASE_FILES = (
-    'Start Log4OM Analysis.cmd', 'start_log4om.py', 'requirements.txt',
-    'prepare_snapshot.py', 'generate_report.py', 'analytics.py', 'dashboard.py',
-    'database.py', 'queries.sql', 'tools.py', 'DXCC_ENTITIES.csv', 'DXCC_ENTITIES.md',
+    'Start Log4OM Analysis.cmd', 'Start Log4OM MCP.cmd', 'requirements.txt', 'requirements-mcp.txt',
+    'prepare_snapshot.py', 'generate_report.py', 'tools.py', 'analytics.py',
+    'mcp_server.py', 'log4om_analysis/__init__.py', 'log4om_analysis/launcher.py',
+    'log4om_analysis/analytics.py', 'log4om_analysis/dashboard.py',
+    'log4om_analysis/connect_ai_client.html',
+    'log4om_analysis/database.py', 'log4om_analysis/queries.sql', 'DXCC_ENTITIES.csv', 'docs/DXCC_ENTITIES.md',
     'Agents.md', 'README.md', 'ARCHITECTURE.md', 'REQUIREMENTS.md', 'ANALYTICS_RULES.md',
-    'LOG4OM_SCHEMA.md', 'LOG4OM_SEMANTICS.md', 'TOOLS.md',
+    'docs/LOG4OM_SCHEMA.md', 'docs/LOG4OM_SEMANTICS.md', 'TOOLS.md',
     'tests/test_analytics.py', 'tests/test_snapshot.py',
     '.agents/skills/dxcc-gap-report/SKILL.md',
     '.agents/skills/log4om-chat-analysis/SKILL.md',

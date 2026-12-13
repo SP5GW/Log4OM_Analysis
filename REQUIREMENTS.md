@@ -6,7 +6,7 @@ Version: 1.0 (proposed baseline)
 
 Provide a reproducible station performance report containing QSO activity, independent LoTW and QRZ confirmation statistics, DXCC progress by band and continent, and actionable pending-confirmation tables. The same deterministic analytics shall run in ChatGPT's Python environment, a local CLI, or as tools invoked by an OpenAI/Ollama agent. The LLM interprets results; it does not calculate predefined metrics or regenerate their SQL.
 
-References: `LOG4OM_SCHEMA.md`, `LOG4OM_SEMANTICS.md`, `ANALYTICS_RULES.md`, `ARCHITECTURE.md` (or its concise revision). No snapshot-specific counts shall be embedded in this specification or the reporting code.
+References: `docs/LOG4OM_SCHEMA.md`, `docs/LOG4OM_SEMANTICS.md`, `ANALYTICS_RULES.md`, `ARCHITECTURE.md` (or its concise revision). No snapshot-specific counts shall be embedded in this specification or the reporting code.
 
 ## 2. General requirements
 
@@ -29,8 +29,8 @@ References: `LOG4OM_SCHEMA.md`, `LOG4OM_SEMANTICS.md`, `ANALYTICS_RULES.md`, `AR
 |---|---|
 | INSTALL-001 | Provide a ZIP containing the Windows launcher, report code, DXCC reference, and project skills under `.agents/skills/`. Exclude personal logbooks, snapshots, generated reports, and local environments. |
 | INSTALL-002 | The double-click launcher shall locate Python 3.10 or later or display installation instructions. It shall install dependencies into a project-local virtual environment and reuse the setup when requirements are unchanged. |
-| INSTALL-003 | Resolve the active Log4OM 2 SQLite logbook through the existing profile discovery. If discovery fails, let the user select an SQLite file. Support an explicit database path. |
-| INSTALL-004 | Use the existing read-only snapshot workflow and standard generator with the bundled DXCC reference. Save both reports in `output/` and open the performance report in the default browser. Keep failure details visible in the launcher window. |
+| INSTALL-003 | Resolve the active Log4OM 2 SQLite logbook through the existing profile discovery when no saved selection is available. If discovery fails, let the user select an SQLite file. Support an explicit database path and remember the verified source for later launches. |
+| INSTALL-004 | On each launch, use the existing read-only snapshot workflow and start the interactive report server with the bundled DXCC reference. Open the performance report in the default browser once the local server is ready. Both report views shall support global date filtering and refresh the selected source. Keep the server running with the launcher window and keep failure details visible. Static exports remain available through the standard report command. |
 
 ## 3. Calculation rules
 
@@ -189,7 +189,7 @@ On date submission, show a recalculation status immediately and disable repeat s
 | REP-001 | Provide Overview, Activity, Confirmations, DXCC (including continents and pending tables), and AI Chat views in the future application. |
 | REP-002 | Standard reports shall run without an LLM or network access. |
 | REP-003 | Provide `generate_report.py --database <path>` with optional date, band, mode, cutoff, and output options. If no cutoff is supplied, use the first whole UTC second strictly after the newest valid QSO in the same database snapshot, before applying filters. Record the effective cutoff and label it automatic. If there are no valid QSO timestamps, require an explicit cutoff. |
-| REP-004 | Output `statistics.json`, `performance_report.html`, CSV tables and PNG charts with stable identifiers and filenames. |
+| REP-004 | Output `statistics.json`, `performance_report.html`, `dxcc_gap_report.html`, CSV tables and PNG charts with stable identifiers and filenames. Both HTML pages shall show **Performance report** and **DXCC gap analysis** links at the top, identify the active view, and preserve the applied date range and snapshot when switching views. |
 | REP-005 | Keep read-only snapshot access in `database.py` with fixed queries, calculation functions in `analytics.py`, the provider-neutral interface in `tools.py`, and presentation in `dashboard.py`. Keep `analyze()` as the full-report coordinator. |
 | REP-006 | Expose named, typed tool functions with validated parameters and JSON-serializable results. Each operation shall invoke the same engine functions as the complete report and execute only that section and its prerequisites. Include input provenance and any applicable availability notice. |
 | REP-007 | Agent instructions shall require the supplied report script for standard reports and existing analytical tools for focused requests. If inputs or tools are unavailable, disclose the limitation. |
@@ -231,4 +231,4 @@ On date submission, show a recalculation status immediately and disable repeat s
 ## 10. Integration decisions and open items
 
 - Confirmation JSON mappings are used here as the agreed operational reporting convention from the conversation and semantics document; independent vendor verification of the full internal encoding remains incomplete.
-- Independent QRZ eligibility, official award credit, historical confirmation accuracy, and antenna and distance semantics remain open. The project reference is documented in `DXCC_ENTITIES.md`.
+- Independent QRZ eligibility, official award credit, historical confirmation accuracy, and antenna and distance semantics remain open. The project reference is documented in `docs/DXCC_ENTITIES.md`.

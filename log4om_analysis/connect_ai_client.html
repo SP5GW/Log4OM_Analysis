@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect an AI client | Log4OM Analysis</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 46rem; margin: auto;
+           padding: 2rem 1rem; color: #203043; background: #f8fafc; line-height: 1.55; }
+    h1, h2 { color: #12314c; }
+    a { color: #235a89; }
+    pre { overflow-x: auto; padding: .8rem; background: #e8eef4; border-radius: .4rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Reports">
+    <a href="performance_report.html">Performance report</a>
+    <a href="dxcc_gap_report.html">DXCC gap analysis</a>
+  </nav>
+  <main>
+    <h1>Connect an AI client</h1>
+    <p>Use an MCP-compatible AI client to ask questions about a saved Log4OM snapshot.</p>
+    <h2>Start the Log4OM MCP server</h2>
+    <ol>
+      <li>In the Log4OM Analysis folder, double-click <strong>Start Log4OM MCP.cmd</strong>.</li>
+      <li>Select a saved SQLite snapshot, usually in the <code>data</code> folder.</li>
+      <li>Keep the launcher window open and copy the MCP address it prints.
+          The default is <code>http://127.0.0.1:8766/mcp</code>.</li>
+    </ol>
+    <h2>Codex</h2>
+    <p>In a local PowerShell window with the Codex CLI installed, run the commands below.
+       Then start or restart Codex.</p>
+    <pre><code>codex.cmd mcp add log4om --url http://127.0.0.1:8766/mcp
+codex.cmd mcp list</code></pre>
+    <p><a href="https://developers.openai.com/learn/docs-mcp">Codex MCP setup reference</a></p>
+    <h2>Open WebUI</h2>
+    <p>As an administrator, open <strong>Settings → Integrations</strong> and add an MCP connector
+       under <strong>Tools</strong>. Select <strong>MCP (Streamable HTTP)</strong>, enter the URL,
+       choose no authentication for this loopback server, and verify and save the connection.
+       Enable the connector from <strong>Tools</strong> in your chat.</p>
+    <p><a href="https://docs.openwebui.com/features/tools/mcp/">Open WebUI MCP setup reference</a></p>
+    <h2>Other MCP clients</h2>
+    <p>Add a server in the client’s MCP settings, choose <strong>Streamable HTTP</strong>, and
+       enter the address printed by the launcher. The client process or backend needs access
+       to the local address. A cloud-hosted or containerized client has its own loopback address.</p>
+    <h2>Try a question</h2>
+    <p>“Using the Log4OM MCP tool, show monthly QSO activity on 40 m with a UTC cutoff of
+       2026-12-01T00:00:00Z.” Use a cutoff appropriate to your selected snapshot.</p>
+    <p>The tools read the snapshot selected in the MCP launcher. If your client uses a cloud
+       model, it may send the tool results to the model provider.</p>
+  </main>
+</body>
+</html>

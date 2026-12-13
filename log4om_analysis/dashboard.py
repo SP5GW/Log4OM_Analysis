@@ -3,11 +3,14 @@ import csv
 import html
 import json
 from pathlib import Path
-from analytics import CHALLENGE
+from .analytics import CHALLENGE
 
 REPORT_FILES = {'performance': 'performance_report.html', 'dxcc-gaps': 'dxcc_gap_report.html'}
+AI_CLIENT_HELP = Path(__file__).with_name('connect_ai_client.html')
+REPORT_LABELS = {'performance': 'Performance report', 'dxcc-gaps': 'DXCC gap analysis'}
 
-COLORS={'total':'#A4AEBB','worked':'#A4AEBB','lotw':'#278B70','qrz':'#4385BE','pending':'#D99B35'}
+COLORS = {'total': '#62768F', 'worked': '#62768F', 'lotw': '#087F72',
+          'qrz': '#435CC2', 'pending': '#D49A47'}
 CONTINENT_NAMES = {'EU':'Europe', 'AF':'Africa', 'AS':'Asia', 'NA':'North America',
                    'SA':'South America', 'OC':'Oceania', 'AN':'Antarctica', 'Unknown':'Unknown'}
 
@@ -51,22 +54,34 @@ def export_tables(stats,out):
 CHART_STYLE = {
     'font.family': 'DejaVu Sans',
     'font.size': 10,
-    'text.color': '#172D43',
-    'axes.labelcolor': '#435970',
-    'xtick.color': '#435970',
-    'ytick.color': '#435970',
-    'figure.facecolor': '#FFFFFF',
+    'text.color': '#172B41',
+    'axes.titlecolor': '#172B41',
+    'axes.labelcolor': '#485C72',
+    'axes.labelpad': 9,
+    'xtick.color': '#485C72',
+    'ytick.color': '#485C72',
+    'xtick.labelsize': 9,
+    'ytick.labelsize': 9,
+    'figure.facecolor': '#F7F9FC',
     'axes.facecolor': '#FFFFFF',
     'axes.spines.top': False,
     'axes.spines.right': False,
     'axes.spines.left': False,
     'axes.spines.bottom': False,
-    'grid.color': '#E2E9F0',
+    'grid.color': '#DDE5EF',
     'grid.linewidth': 0.8,
     'axes.axisbelow': True,
     'legend.frameon': False,
     'legend.fontsize': 9,
+    'legend.handlelength': 2.4,
+    'legend.columnspacing': 1.4,
+    'lines.solid_capstyle': 'round',
 }
+
+
+def _style_chart(ax, title, *, title_pad=15):
+    ax.set_title(title, loc='left', fontsize=15, fontweight='bold', pad=title_pad)
+    ax.tick_params(length=0, pad=6)
 
 
 def chart_all(stats,out,*,eager_variants=True, only=None):
@@ -99,10 +114,9 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
         axis.set_major_formatter(number_formatter('{x:,.0f}%' if percentage else '{x:,.0f}'))
         ax.grid(axis='x' if horizontal else 'y')
 
-    def save(id,title):
+    def save(id,title,*,title_pad=15):
         ax = plt.gcf().axes[0]
-        ax.set_title(title, loc='left', fontsize=15, fontweight='bold', pad=20)
-        ax.tick_params(length=0, pad=6)
+        _style_chart(ax, title, title_pad=title_pad)
         plt.tight_layout(pad=1.6)
         plt.savefig(out/(id+'.png'),dpi=150,metadata={'Software':'Log4OM deterministic renderer'})
         plt.close();generated.append(id)
@@ -113,33 +127,45 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
         x=np.arange(len(rows));w=.8/max(1,len(fields))
         for i,(field,label,color) in enumerate(fields):
             vals=[r.get(field) or 0 for r in rows];positions=x-.4+w*(i+.5)
-            if horizontal: ax.barh(positions,vals,height=w*.88,label=label,color=COLORS[color])
+            if horizontal: ax.barh(positions,vals,height=w*.80,label=label,color=COLORS[color])
             else:
-                series = ax.bar(positions,vals,width=w*.88,label=label,color=COLORS[color])
+                series = ax.bar(positions,vals,width=w*.80,label=label,color=COLORS[color])
                 if count_fields is not None:
                     for bar, row in zip(series, rows):
                         height = bar.get_height()
+                        inside = height >= 94
                         ax.annotate(f'{row[count_fields[i]]:,}',
-                                    (bar.get_x() + bar.get_width() / 2, min(height + 1, 96)),
-                                    ha='center', va='bottom', fontsize=9, fontweight='bold',
-                                    color='#FFFFFF' if height >= 96 else '#172D43')
+                                    (bar.get_x() + bar.get_width() / 2, height),
+                                    xytext=(0, -4 if inside else 4), textcoords='offset points',
+                                    ha='center', va='top' if inside else 'bottom',
+                                    fontsize=9, fontweight='bold',
+                                    color='#FFFFFF' if inside else '#172B41')
         if horizontal:ax.set_yticks(x,labels);ax.invert_yaxis();ax.set_xlabel('Count')
         else:
             ax.set_xticks(x,labels,rotation=35 if len(labels)>8 else 0,ha='right' if len(labels)>8 else 'center')
             ax.set_ylabel('Coverage' if count_fields is not None else 'Confirmation rate' if percentage else 'Count')
         if percentage:ax.set_ylim(0,100)
         format_axis(ax,horizontal,percentage)
-        ax.legend(loc='best');save(id,title)
+        ax.legend(loc='lower left', bbox_to_anchor=(0, 1.01), ncol=len(fields), borderaxespad=0)
+        save(id,title,title_pad=33)
     def lines(rows,id,title,xf,fields,percentage=False):
         if only is not None and only != id:
             return
         fig,ax=plt.subplots(figsize=(10,4.5));x=list(range(len(rows)))
-        for f,label,color in fields:ax.plot(x,[r.get(f) if r.get(f) is not None else float('nan') for r in rows],marker='o',ms=4 if len(x)<=24 else 0,lw=2.2,label=label,color=COLORS[color])
-        ax.set_xticks(x[::max(1,len(x)//12)],[str(r[xf]) for r in rows][::max(1,len(x)//12)],rotation=35,ha='right')
-        ax.set_ylabel('Rate (%)' if percentage else 'QSOs / entities');
+        for field, label, color in fields:
+            values = [row[field] if row.get(field) is not None else float('nan') for row in rows]
+            ax.plot(x, values, marker='s' if color == 'qrz' else 'o',
+                    markersize=4 if len(x) <= 24 else 0, linewidth=2.35,
+                    linestyle='--' if color == 'qrz' else '-', label=label, color=COLORS[color])
+        step = max(1, (len(x) + 10) // 11)
+        ticks = sorted({*x[::step], *x[-1:]})
+        ax.set_xticks(ticks, [str(rows[index][xf]) for index in ticks],
+                      rotation=30 if len(ticks) > 6 else 0, ha='right' if len(ticks) > 6 else 'center')
+        ax.set_ylabel('Rate (%)' if percentage else 'QSOs / entities')
         if percentage:ax.set_ylim(0,100)
         format_axis(ax,percentage=percentage)
-        ax.legend();save(id,title)
+        ax.legend(loc='lower left', bbox_to_anchor=(0, 1.01), ncol=len(fields), borderaxespad=0)
+        save(id,title,title_pad=33)
     def heat(rows,id,title,rowfield,colfields,valuefields,range100=True):
         if only is not None and only != id:
             return
@@ -151,8 +177,17 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
             return
         mat=np.array([[r.get(f) if r.get(f) is not None else np.nan for f in valuefields] for r in rows],dtype=float)
         if mat.size==0:mat=np.full((1,len(valuefields)),np.nan)
-        im=ax.imshow(np.ma.masked_invalid(mat),aspect='auto',vmin=0,vmax=100 if range100 else None,cmap='YlGnBu')
-        ax.set_xticks(range(len(colfields)),colfields);ax.set_yticks(range(len(rows)),[str(r[rowfield]) for r in rows]);fig.colorbar(im,ax=ax,label='%' if range100 else 'DXCC entities')
+        im=ax.imshow(np.ma.masked_invalid(mat),aspect='auto',vmin=0,vmax=100 if range100 else None,
+                     cmap='Blues', interpolation='nearest')
+        ax.set_xticks(range(len(colfields)),colfields);ax.set_yticks(range(len(rows)),[str(r[rowfield]) for r in rows])
+        ax.set_xticks(np.arange(len(colfields) + 1) - .5, minor=True)
+        ax.set_yticks(np.arange(len(rows) + 1) - .5, minor=True)
+        ax.grid(which='minor', color='#FFFFFF', linewidth=1.5)
+        ax.tick_params(which='minor', length=0)
+        colorbar = fig.colorbar(im, ax=ax, label='%' if range100 else 'DXCC entities',
+                                fraction=.04, pad=.035)
+        colorbar.outline.set_visible(False)
+        colorbar.ax.tick_params(length=0)
         for i in range(len(rows)):
             for j in range(len(valuefields)):
                 if np.isfinite(mat[i,j]):
@@ -173,7 +208,7 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
         fig,ax=plt.subplots(figsize=(6,4));vals=[k[service+'_confirmed_qsos'],k[service+'_unconfirmed_qsos']]
         if sum(vals):
             wedges, _ = ax.pie(vals,colors=[COLORS[service],COLORS['pending']],startangle=90,
-                               counterclock=False,wedgeprops={'width':.28,'edgecolor':'white','linewidth':2})
+                               counterclock=False,wedgeprops={'width':.24,'edgecolor':fig.get_facecolor(),'linewidth':2})
             ax.text(0,.08,f"{k[service+'_qso_rate']:.1f}%",ha='center',va='center',fontsize=24,fontweight='bold')
             ax.text(0,-.17,'Confirmed',ha='center',va='center',color='#435970')
             ax.legend(wedges,[f'{vals[0]:,} confirmed',f'{vals[1]:,} without positive status'],
@@ -264,9 +299,7 @@ def _draw_graph018(path, continent, band, rows, plt, number_formatter):
     ax.yaxis.set_major_formatter(number_formatter('{x:,.0f}'))
     ax.grid(axis='y')
     band_label = band if band is not None else 'All bands'
-    ax.set_title(f'{CONTINENT_NAMES[continent]} - cumulative DXCC by QSO month ({band_label})',
-                 loc='left', fontsize=15, fontweight='bold', pad=20)
-    ax.tick_params(length=0, pad=6)
+    _style_chart(ax, f'{CONTINENT_NAMES[continent]} - cumulative DXCC by QSO month ({band_label})')
     fig.tight_layout(pad=1.6)
     fig.savefig(path, dpi=150, metadata={'Software':'Log4OM deterministic renderer'})
     plt.close(fig)
@@ -362,8 +395,7 @@ def render_dxcc_gaps(stats):
     note = (f'<p class="warn">{html.escape(unavailable)}. Pending confirmations use provisional continent assignments.</p>'
             if unavailable else '')
     return (
-        '<main><nav aria-label="Reports"><a href="performance_report.html">Standard performance report</a> · '
-        '<a href="statistics.json">Statistics JSON</a></nav>'
+        '<main><p><a href="statistics.json">Statistics JSON</a></p>'
         '<h2>DXCC gaps by band and continent</h2>'
         '<p>Unworked entities are active reference entities with no QSO in the selected scope. '
         'In each pending list, All bands shows entities without a recorded confirmation on any band '
@@ -485,6 +517,16 @@ def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.
     parts=['''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log4OM deterministic analytics</title><style>body{font-family:system-ui,sans-serif;max-width:1250px;margin:auto;padding:2rem;color:#203043;background:#f8fafc}h1,h2{color:#12314c}.meta{background:#e8eef4;padding:1rem;border-radius:8px}.scroll{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;font-size:.86rem;background:white}td,th{padding:.5rem .7rem;border-bottom:1px solid #ddd;text-align:left;white-space:nowrap}th{background:#e8eef4}img{width:100%;max-width:980px;background:white;border:1px solid #eee;margin:10px 0}.warn{color:#925300}a{color:#235a89}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.tile{background:white;padding:1rem;border-radius:10px;border:1px solid #ddd}.tile strong{font-size:1.55rem}</style></head><body>''']
     k=stats['kpis'];met=stats['metadata']
     parts[0] = parts[0].replace('</head>', '''<style>
+        .report-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+        .report-nav a {
+            padding: .5rem .85rem;
+            border: 1px solid #b7c8d8;
+            border-radius: .4rem;
+            background: white;
+        }
+        .report-nav a[aria-current="page"] { color: white; background: #12314c; font-weight: 600; }
+        .report-nav .report-help { align-self: center; padding: .25rem .4rem; border: 0;
+                                  background: transparent; font-size: .9rem; }
         .report-controls ~ .report-controls { margin-top: .65rem; }
         .snapshot-source { margin: .75rem 0 0; }
     </style></head>''')
@@ -510,6 +552,12 @@ def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.
     else:
         reference_note = 'Continental counts are provisional without a verified reference.'
     parts.append(f'<h1>{esc(title)}</h1>')
+    # Each pair of sibling files shares the same snapshot and date scope.
+    parts.append('<nav class="report-nav" aria-label="Reports">')
+    for report_view, filename in REPORT_FILES.items():
+        current = ' aria-current="page"' if report_view == view else ''
+        parts.append(f'<a href="{filename}"{current}>{REPORT_LABELS[report_view]}</a>')
+    parts.append(f'<a class="report-help" href="{AI_CLIENT_HELP.name}">Connect an AI client</a></nav>')
     bounds = met['qso_date_bounds']
     if bounds['oldest']:
         start = (met['filters']['start_utc'] or bounds['oldest'])[:10]
@@ -603,7 +651,6 @@ def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.
         parts.append('</body></html>')
         (out / REPORT_FILES[view]).write_text(''.join(parts), encoding='utf-8')
         return
-    parts.append('<p><a href="dxcc_gap_report.html">Open the standard DXCC gap analysis report</a></p>')
     parts.append('<div class="grid">')
     for name,val in [('Logged QSOs',k['total_qsos']),('Worked DXCC',k['worked_dxcc']),('Challenge band pairs',k['worked_challenge_pairs']),('LoTW confirmed QSOs',k['lotw_confirmed_qsos']),('QRZ confirmed QSOs',k['qrz_confirmed_qsos']),('LoTW confirmed DXCC',k['lotw_confirmed_dxcc']),('QRZ confirmed DXCC',k['qrz_confirmed_dxcc'])]:parts.append('<div class="tile">'+esc(name)+'<p><strong>'+esc(val)+'</strong></p></div>')
     parts.append('</div><nav aria-label="Report sections"><a href="#charts">Charts</a> · '

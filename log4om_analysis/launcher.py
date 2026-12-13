@@ -1,8 +1,7 @@
-"""Set up the local Windows installation and open its first Log4OM report."""
+"""Set up the Windows installation and open the interactive Log4OM report."""
 
 import argparse
 import hashlib
-import os
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -11,7 +10,7 @@ import venv
 
 from prepare_snapshot import configured_logbook, prepare_snapshot
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def install_dependencies() -> Path:
@@ -31,7 +30,8 @@ def install_dependencies() -> Path:
     return python
 
 
-def choose_logbook() -> Path | None:
+def choose_logbook(*, title='Choose your Log4OM SQLite logbook or export',
+                   initial_directory: Path | None = None) -> Path | None:
     try:
         import tkinter
         from tkinter import filedialog
@@ -43,7 +43,8 @@ def choose_logbook() -> Path | None:
             root.withdraw()
             selection = filedialog.askopenfilename(
                 parent=root,
-                title='Choose your Log4OM SQLite logbook or export',
+                title=title,
+                initialdir=str(initial_directory) if initial_directory else None,
                 filetypes=[('SQLite databases', '*.sqlite *.sqlite3 *.db'), ('All files', '*.*')],
             )
         finally:
@@ -51,44 +52,49 @@ def choose_logbook() -> Path | None:
     return Path(selection) if selection else None
 
 
+def find_logbook(preference: Path) -> Path | None:
+    if preference.is_file():
+        saved = Path(preference.read_text(encoding='utf-8'))
+        if saved.is_file():
+            return saved
+    try:
+        source = configured_logbook()
+        if source.is_file():
+            return source
+        print(f'The configured logbook was not found at {source}', flush=True)
+    except (OSError, ValueError) as error:
+        print(error, flush=True)
+    return choose_logbook()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database', type=Path, help='Use a specific Log4OM SQLite logbook or export')
     args = parser.parse_args()
     try:
-        source = args.database
-        if source is None:
-            try:
-                source = configured_logbook()
-                if not source.is_file():
-                    raise ValueError(f'The configured logbook was not found at {source}')
-            except (OSError, ValueError) as error:
-                print(error, flush=True)
-                source = choose_logbook()
+        preference = PROJECT_ROOT / '.log4om-cache' / 'launcher-logbook.txt'
+        source = args.database or find_logbook(preference)
         if source is None:
             print('No logbook selected.')
             return 0
 
         python = install_dependencies()
-        print('Creating a verified snapshot and generating reports...', flush=True)
+        print('Creating a verified snapshot and starting the interactive reports...', flush=True)
         snapshot = prepare_snapshot(source.expanduser(), PROJECT_ROOT / 'data')
-        output = PROJECT_ROOT / 'output'
+        preference.parent.mkdir(parents=True, exist_ok=True)
+        preference.write_text(snapshot['source'], encoding='utf-8')
         subprocess.run(
             [python, PROJECT_ROOT / 'generate_report.py', '--database', snapshot['snapshot'],
-             '--reference', PROJECT_ROOT / 'DXCC_ENTITIES.csv', '--output', output],
+             '--reference', PROJECT_ROOT / 'DXCC_ENTITIES.csv', '--serve', '--port', '0',
+             '--open-browser', '--snapshot-source', snapshot['source']],
             check=True,
         )
+    except KeyboardInterrupt:
+        return 0
     except (OSError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as error:
         print(f'Log4OM Analysis setup or report generation failed. {error}', file=sys.stderr)
         return 1
 
-    report = output / 'performance_report.html'
-    print(f'Open the performance report at {report}', flush=True)
-    try:
-        os.startfile(report)
-    except OSError as error:
-        print(f'Could not open the report automatically. {error}', file=sys.stderr)
-        return 1
     return 0
 
 

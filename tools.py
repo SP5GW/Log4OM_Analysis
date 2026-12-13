@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from analytics import calculate_sections, load_cohort, unavailable_metrics
+from log4om_analysis.analytics import calculate_sections, load_cohort, unavailable_metrics
 
 QsoBreakdown = Literal['annual', 'monthly', 'cumulative', 'band', 'mode']
 DxccBreakdown = Literal[

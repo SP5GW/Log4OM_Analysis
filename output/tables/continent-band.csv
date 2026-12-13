@@ -1,6 +1,6 @@
 continent,band,lotw_confirmed,qrz_confirmed
 EU,160m,47,42
-EU,80m,54,53
+EU,80m,56,53
 EU,60m,40,40
 EU,40m,58,57
 EU,30m,59,58
@@ -38,12 +38,12 @@ NA,160m,0,0
 NA,80m,4,4
 NA,60m,4,4
 NA,40m,8,7
-NA,30m,14,13
+NA,30m,14,14
 NA,20m,24,24
 NA,17m,33,33
 NA,15m,20,22
 NA,12m,16,17
-NA,10m,12,12
+NA,10m,13,12
 NA,6m,1,1
 SA,80m,1,1
 SA,40m,7,7

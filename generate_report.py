@@ -1,16 +1,19 @@
 """Command line deterministic Log4OM report generator."""
 import argparse
 import json
+import os
 import secrets
+import shutil
 import sqlite3
 import tempfile
+import webbrowser
 from datetime import date, timedelta
 from functools import partial
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from analytics import analyze, analyze_latest
-from dashboard import REPORT_FILES, chart_all, chart_inventory, export_tables, graph018_variants, render_graph018_variant, render_html
+from log4om_analysis.analytics import analyze, analyze_latest
+from log4om_analysis.dashboard import AI_CLIENT_HELP, REPORT_FILES, chart_all, chart_inventory, export_tables, graph018_variants, render_graph018_variant, render_html
 from prepare_snapshot import PROJECT_ROOT, configured_logbook, prepare_snapshot, snapshot_origin
 
 def write_report(args, target, reference, *, start=None, end=None, end_date=None, snapshot_token=None):
@@ -32,6 +35,7 @@ def write_report(args, target, reference, *, start=None, end=None, end_date=None
     else:
         charts, missing = chart_all(stats, target/'charts')
     date_action = '/' if snapshot_token is not None else f'http://127.0.0.1:{args.port}/'
+    shutil.copyfile(AI_CLIENT_HELP, target / AI_CLIENT_HELP.name)
     for view in REPORT_FILES:
         render_html(stats, target, charts, missing, files, date_action=date_action,
                     snapshot_token=snapshot_token, view=view)
@@ -76,7 +80,8 @@ def serve_reports(args, reference):
                     self.send_error(400, 'Reload the report before refreshing its snapshot.')
                     return
                 try:
-                    result = prepare_snapshot(configured_logbook(), PROJECT_ROOT / 'data')
+                    source = args.snapshot_source or configured_logbook()
+                    result = prepare_snapshot(source, PROJECT_ROOT / 'data')
                 except (OSError, sqlite3.Error, ValueError) as error:
                     payload = {'error': str(error)}
                     status = 422
@@ -170,8 +175,17 @@ def serve_reports(args, reference):
 
         handler = partial(ReportHandler, directory=directory)
         with HTTPServer(('127.0.0.1', args.port), handler) as server:
-            print(f'Interactive Log4OM report: http://127.0.0.1:{server.server_port}/', flush=True)
+            url = f'http://127.0.0.1:{server.server_port}/'
             try:
+                print(f'Interactive Log4OM report: {url}', flush=True)
+                if args.open_browser:
+                    print('Keep this window open while using the reports. Press Ctrl+C to stop.', flush=True)
+                    try:
+                        opened = webbrowser.open(url)
+                    except (OSError, webbrowser.Error):
+                        opened = False
+                    if not opened:
+                        print(f'Open {url} in your browser.', flush=True)
                 server.serve_forever()
             except KeyboardInterrupt:
                 pass
@@ -189,7 +203,10 @@ def run():
     parser.add_argument('--output',default='output')
     parser.add_argument('--serve', action='store_true', help='Serve a local report with global date controls')
     parser.add_argument('--port', type=int, default=8765, help='Local port for --serve')
+    parser.add_argument('--open-browser', action='store_true', help='Open the default browser with --serve')
+    parser.add_argument('--snapshot-source', type=Path, help='Original logbook to use for refresh with --serve')
     args=parser.parse_args()
+    os.environ.setdefault('MPLCONFIGDIR', str(PROJECT_ROOT / '.log4om-cache' / 'matplotlib'))
     reference = args.reference
     if reference is None:
         default_reference = Path(__file__).with_name('DXCC_ENTITIES.csv')
@@ -200,6 +217,8 @@ def run():
             parser.error('--serve starts with the full database date range. Apply dates in the report.')
         serve_reports(args, reference)
         return
+    if args.open_browser or args.snapshot_source is not None:
+        parser.error('--open-browser and --snapshot-source require --serve')
     target=Path(args.output).resolve()
     stats, charts, files = write_report(args, target, reference, start=args.start, end=args.end)
     print(json.dumps({'output':str(target),'qsos':stats['kpis']['total_qsos'],'worked_dxcc':stats['kpis']['worked_dxcc'],'charts':len(charts),'csv':len(files)},indent=2))

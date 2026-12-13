@@ -10,7 +10,7 @@ if exist ".venv\Scripts\python.exe" (
 for %%V in (3.14 3.13 3.12 3.11 3.10) do (
     py -%%V -c "import venv, ensurepip" >nul 2>&1
     if not errorlevel 1 (
-        py -%%V "start_log4om.py" %*
+        py -%%V -m log4om_analysis.launcher %*
         goto finished
     )
 )
@@ -21,11 +21,11 @@ if errorlevel 1 (
     echo Enable the Python launcher or add Python to PATH, then run this file again.
     goto failed
 )
-python "start_log4om.py" %*
+python -m log4om_analysis.launcher %*
 goto finished
 
 :existing
-".venv\Scripts\python.exe" "start_log4om.py" %*
+".venv\Scripts\python.exe" -m log4om_analysis.launcher %*
 
 :finished
 if errorlevel 1 goto failed

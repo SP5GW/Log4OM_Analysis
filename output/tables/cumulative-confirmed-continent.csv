@@ -678,7 +678,7 @@ month,continent,band,lotw_confirmed,qrz_confirmed
 2026-09,EU,80m,53,52
 2026-10,EU,80m,53,52
 2026-11,EU,80m,54,53
-2026-12,EU,80m,54,53
+2026-12,EU,80m,56,53
 2023-09,AF,80m,0,0
 2023-10,AF,80m,0,0
 2023-11,AF,80m,0,0
@@ -1758,7 +1758,7 @@ month,continent,band,lotw_confirmed,qrz_confirmed
 2026-09,NA,30m,13,13
 2026-10,NA,30m,13,13
 2026-11,NA,30m,13,13
-2026-12,NA,30m,14,13
+2026-12,NA,30m,14,14
 2023-09,SA,30m,0,0
 2023-10,SA,30m,0,0
 2023-11,SA,30m,0,0
@@ -3358,7 +3358,7 @@ month,continent,band,lotw_confirmed,qrz_confirmed
 2026-09,NA,10m,12,12
 2026-10,NA,10m,12,12
 2026-11,NA,10m,12,12
-2026-12,NA,10m,12,12
+2026-12,NA,10m,13,12
 2023-09,SA,10m,0,0
 2023-10,SA,10m,0,0
 2023-11,SA,10m,0,0
@@ -3631,8 +3631,8 @@ month,continent,band,lotw_confirmed,qrz_confirmed
 2026-02,AS,6m,0,0
 2026-03,AS,6m,0,0
 2026-04,AS,6m,0,0
-2026-05,AS,6m,3,3
-2026-06,AS,6m,7,6
+2026-05,AS,6m,4,3
+2026-06,AS,6m,8,6
 2026-07,AS,6m,9,7
 2026-08,AS,6m,9,7
 2026-09,AS,6m,9,7

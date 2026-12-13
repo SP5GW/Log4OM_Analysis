@@ -1096,7 +1096,6 @@ All bands,AN,199,Peter I Island
 560m,AN,199,Peter I Island
 160m,EU,21,Balearic Islands
 160m,EU,214,Corsica
-160m,EU,222,Faroe Islands
 160m,EU,233,Gibraltar
 160m,EU,106,Guernsey
 160m,EU,117,ITU HQ
@@ -1376,7 +1375,6 @@ All bands,AN,199,Peter I Island
 80m,EU,233,Gibraltar
 80m,EU,117,ITU HQ
 80m,EU,118,Jan Mayen
-80m,EU,260,Monaco
 80m,EU,180,Mount Athos
 80m,EU,246,Sovereign Military Order of Malta
 80m,EU,259,Svalbard
@@ -1394,7 +1392,6 @@ All bands,AN,199,Peter I Island
 80m,AF,409,Cabo Verde
 80m,AF,406,Cameroon
 80m,AF,408,Central African Republic
-80m,AF,32,Ceuta & Melilla
 80m,AF,410,Chad
 80m,AF,33,Chagos Islands
 80m,AF,411,Comoros
@@ -1924,8 +1921,6 @@ All bands,AN,199,Peter I Island
 40m,AF,402,Botswana
 40m,AF,24,Bouvet
 40m,AF,409,Cabo Verde
-40m,AF,408,Central African Republic
-40m,AF,410,Chad
 40m,AF,33,Chagos Islands
 40m,AF,411,Comoros
 40m,AF,428,Cote d'Ivoire
@@ -2514,7 +2509,6 @@ All bands,AN,199,Peter I Island
 17m,AF,276,Tromelin Island
 17m,AF,474,Tunisia
 17m,AF,286,Uganda
-17m,AF,302,Western Sahara
 17m,AF,452,Zimbabwe
 17m,AS,3,Afghanistan
 17m,AS,11,Andaman & Nicobar Islands

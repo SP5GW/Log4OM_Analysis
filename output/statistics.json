@@ -21,47 +21,49 @@
     }
   },
   "kpis": {
-    "annual_comparable_growth_pct": 44.1,
-    "lotw_confirmed_challenge_pairs": 1189,
+    "annual_comparable_growth_pct": 43.6,
+    "lotw_confirmed_challenge_pairs": 1192,
     "lotw_confirmed_dxcc": 260,
-    "lotw_confirmed_qsos": 4970,
+    "lotw_confirmed_qsos": 4995,
     "lotw_dxcc_efficiency": 98.1,
-    "lotw_pending_challenge_pairs": 186,
+    "lotw_pending_challenge_pairs": 189,
     "lotw_pending_dxcc": 5,
-    "lotw_qso_rate": 57.7,
-    "lotw_unconfirmed_qsos": 3640,
-    "previous_comparable_qsos": 2508,
-    "qrz_confirmed_challenge_pairs": 1198,
+    "lotw_qso_rate": 57.9,
+    "lotw_unconfirmed_qsos": 3632,
+    "previous_comparable_qsos": 2528,
+    "qrz_confirmed_challenge_pairs": 1199,
     "qrz_confirmed_dxcc": 258,
-    "qrz_confirmed_qsos": 5435,
+    "qrz_confirmed_qsos": 5437,
     "qrz_dxcc_efficiency": 97.4,
-    "qrz_pending_challenge_pairs": 177,
+    "qrz_pending_challenge_pairs": 182,
     "qrz_pending_dxcc": 7,
-    "qrz_qso_rate": 63.1,
-    "qrz_unconfirmed_qsos": 3175,
-    "total_qsos": 8610,
-    "worked_challenge_pairs": 1375,
+    "qrz_qso_rate": 63.0,
+    "qrz_unconfirmed_qsos": 3190,
+    "total_qsos": 8627,
+    "worked_challenge_pairs": 1381,
     "worked_dxcc": 265,
-    "ytd_qsos": 3614
+    "ytd_qsos": 3631
   },
   "metadata": {
     "analytics_version": "1.5.0",
     "confirmation_semantics": "Operational inference: service CT with R=Yes; not official award credit",
-    "cutoff_utc": "2026-12-06 00:00:00Z",
+    "cutoff_mode": "automatic",
+    "cutoff_utc": "2026-12-09 21:42:31Z",
     "filters": {
       "bands": null,
-      "end_utc": "2026-12-06 00:00:00Z",
+      "end_utc": "2026-12-09 21:42:31Z",
       "modes": null,
       "start_utc": null
     },
+    "original_database_path": "C:\\Users\\Admin\\Desktop\\pzk\\log4OM\\SP5GW_QRZ_BASED_06012026.SQLite",
     "qso_date_bounds": {
-      "newest": "2026-12-05 14:50:45Z",
+      "newest": "2026-12-09 21:42:30Z",
       "oldest": "2023-09-09 18:45:00Z"
     },
     "reference_filename": "DXCC_ENTITIES.csv",
     "reference_sha256": "188696b92b47c9764a8a46daecf7befe83d3b4c9ff9a2c0b21b184939b1ed974",
-    "snapshot_sha256": "62ce812a92a50865d10db0b3adc6de73f6a62f48ee600f7ac2a78c7ec4fcb1c9",
-    "source_database": "SP5GW_QRZ_BASED_06012026.SQLite",
+    "snapshot_sha256": "345192d2334e25614eb04fb897e542c9accaaa4cf073cf7d74a32b85eaffca61",
+    "source_database": "SP5GW_QRZ_BASED_06012026_20261210T202901140991Z.SQLite",
     "station_callsigns": [
       "SP5GW"
     ],
@@ -109,7 +111,7 @@
       {
         "band": "80m",
         "continent": "EU",
-        "lotw_confirmed": 54,
+        "lotw_confirmed": 56,
         "qrz_confirmed": 53
       },
       {
@@ -338,7 +340,7 @@
         "band": "30m",
         "continent": "NA",
         "lotw_confirmed": 14,
-        "qrz_confirmed": 13
+        "qrz_confirmed": 14
       },
       {
         "band": "20m",
@@ -367,7 +369,7 @@
       {
         "band": "10m",
         "continent": "NA",
-        "lotw_confirmed": 12,
+        "lotw_confirmed": 13,
         "qrz_confirmed": 12
       },
       {
@@ -5254,7 +5256,7 @@
       {
         "band": "80m",
         "continent": "EU",
-        "lotw_confirmed": 54,
+        "lotw_confirmed": 56,
         "month": "2026-12",
         "qrz_confirmed": 53
       },
@@ -12816,7 +12818,7 @@
         "continent": "NA",
         "lotw_confirmed": 14,
         "month": "2026-12",
-        "qrz_confirmed": 13
+        "qrz_confirmed": 14
       },
       {
         "band": "30m",
@@ -24014,7 +24016,7 @@
       {
         "band": "10m",
         "continent": "NA",
-        "lotw_confirmed": 12,
+        "lotw_confirmed": 13,
         "month": "2026-12",
         "qrz_confirmed": 12
       },
@@ -25925,14 +25927,14 @@
       {
         "band": "6m",
         "continent": "AS",
-        "lotw_confirmed": 3,
+        "lotw_confirmed": 4,
         "month": "2026-05",
         "qrz_confirmed": 3
       },
       {
         "band": "6m",
         "continent": "AS",
-        "lotw_confirmed": 7,
+        "lotw_confirmed": 8,
         "month": "2026-06",
         "qrz_confirmed": 6
       },
@@ -32180,7 +32182,7 @@
       },
       {
         "month": "2026-12",
-        "qsos": 8610
+        "qsos": 8627
       }
     ],
     "TABLE-001": [
@@ -32363,28 +32365,28 @@
     ],
     "TABLE-004": [
       {
-        "annual_comparable_growth_pct": 44.1,
-        "lotw_confirmed_challenge_pairs": 1189,
+        "annual_comparable_growth_pct": 43.6,
+        "lotw_confirmed_challenge_pairs": 1192,
         "lotw_confirmed_dxcc": 260,
-        "lotw_confirmed_qsos": 4970,
+        "lotw_confirmed_qsos": 4995,
         "lotw_dxcc_efficiency": 98.1,
-        "lotw_pending_challenge_pairs": 186,
+        "lotw_pending_challenge_pairs": 189,
         "lotw_pending_dxcc": 5,
-        "lotw_qso_rate": 57.7,
-        "lotw_unconfirmed_qsos": 3640,
-        "previous_comparable_qsos": 2508,
-        "qrz_confirmed_challenge_pairs": 1198,
+        "lotw_qso_rate": 57.9,
+        "lotw_unconfirmed_qsos": 3632,
+        "previous_comparable_qsos": 2528,
+        "qrz_confirmed_challenge_pairs": 1199,
         "qrz_confirmed_dxcc": 258,
-        "qrz_confirmed_qsos": 5435,
+        "qrz_confirmed_qsos": 5437,
         "qrz_dxcc_efficiency": 97.4,
-        "qrz_pending_challenge_pairs": 177,
+        "qrz_pending_challenge_pairs": 182,
         "qrz_pending_dxcc": 7,
-        "qrz_qso_rate": 63.1,
-        "qrz_unconfirmed_qsos": 3175,
-        "total_qsos": 8610,
-        "worked_challenge_pairs": 1375,
+        "qrz_qso_rate": 63.0,
+        "qrz_unconfirmed_qsos": 3190,
+        "total_qsos": 8627,
+        "worked_challenge_pairs": 1381,
         "worked_dxcc": 265,
-        "ytd_qsos": 3614
+        "ytd_qsos": 3631
       }
     ],
     "TABLE-005": [
@@ -32410,8 +32412,8 @@
       },
       {
         "growth_vs_previous_full_year_pct": 21.1,
-        "lotw_confirmed": 1523,
-        "lotw_rate": 56.2,
+        "lotw_confirmed": 1526,
+        "lotw_rate": 56.3,
         "partial": false,
         "qrz_confirmed": 1718,
         "qrz_rate": 63.4,
@@ -32420,12 +32422,12 @@
       },
       {
         "growth_vs_previous_full_year_pct": null,
-        "lotw_confirmed": 2047,
-        "lotw_rate": 56.6,
+        "lotw_confirmed": 2069,
+        "lotw_rate": 57.0,
         "partial": true,
-        "qrz_confirmed": 2073,
-        "qrz_rate": 57.4,
-        "qsos": 3614,
+        "qrz_confirmed": 2075,
+        "qrz_rate": 57.1,
+        "qsos": 3631,
         "year": 2026
       }
     ],
@@ -32471,8 +32473,8 @@
         "qsos": 291
       },
       {
-        "lotw_confirmed": 204,
-        "lotw_rate": 74.5,
+        "lotw_confirmed": 205,
+        "lotw_rate": 74.8,
         "month": "2026-05",
         "qrz_confirmed": 219,
         "qrz_rate": 79.9,
@@ -32495,8 +32497,8 @@
         "qsos": 312
       },
       {
-        "lotw_confirmed": 198,
-        "lotw_rate": 67.3,
+        "lotw_confirmed": 199,
+        "lotw_rate": 67.7,
         "month": "2026-08",
         "qrz_confirmed": 153,
         "qrz_rate": 52.0,
@@ -32511,16 +32513,16 @@
         "qsos": 583
       },
       {
-        "lotw_confirmed": 255,
-        "lotw_rate": 49.5,
+        "lotw_confirmed": 260,
+        "lotw_rate": 50.5,
         "month": "2026-10",
         "qrz_confirmed": 260,
         "qrz_rate": 50.5,
         "qsos": 515
       },
       {
-        "lotw_confirmed": 79,
-        "lotw_rate": 43.6,
+        "lotw_confirmed": 84,
+        "lotw_rate": 46.4,
         "month": "2026-11",
         "qrz_confirmed": 81,
         "qrz_rate": 44.8,
@@ -32529,38 +32531,38 @@
     ],
     "TABLE-007": [
       {
-        "confirmed": 4970,
-        "pending": 3640,
-        "rate": 57.7,
+        "confirmed": 4995,
+        "pending": 3632,
+        "rate": 57.9,
         "service": "lotw",
-        "total_qsos": 8610,
+        "total_qsos": 8627,
         "unknown_status": 0
       },
       {
-        "confirmed": 5435,
-        "pending": 3175,
-        "rate": 63.1,
+        "confirmed": 5437,
+        "pending": 3190,
+        "rate": 63.0,
         "service": "qrz",
-        "total_qsos": 8610,
+        "total_qsos": 8627,
         "unknown_status": 0
       }
     ],
     "TABLE-008": [
       {
         "band": "160m",
-        "lotw_confirmed": 308,
-        "lotw_rate": 66.5,
-        "qrz_confirmed": 271,
-        "qrz_rate": 58.5,
-        "qsos": 463
+        "lotw_confirmed": 315,
+        "lotw_rate": 66.9,
+        "qrz_confirmed": 272,
+        "qrz_rate": 57.7,
+        "qsos": 471
       },
       {
         "band": "80m",
-        "lotw_confirmed": 343,
-        "lotw_rate": 55.1,
+        "lotw_confirmed": 347,
+        "lotw_rate": 55.5,
         "qrz_confirmed": 378,
-        "qrz_rate": 60.7,
-        "qsos": 623
+        "qrz_rate": 60.5,
+        "qsos": 625
       },
       {
         "band": "60m",
@@ -32572,24 +32574,24 @@
       },
       {
         "band": "40m",
-        "lotw_confirmed": 665,
+        "lotw_confirmed": 668,
         "lotw_rate": 46.8,
         "qrz_confirmed": 745,
-        "qrz_rate": 52.4,
-        "qsos": 1422
+        "qrz_rate": 52.2,
+        "qsos": 1426
       },
       {
         "band": "30m",
-        "lotw_confirmed": 288,
-        "lotw_rate": 68.4,
-        "qrz_confirmed": 294,
-        "qrz_rate": 69.8,
-        "qsos": 421
+        "lotw_confirmed": 290,
+        "lotw_rate": 68.6,
+        "qrz_confirmed": 295,
+        "qrz_rate": 69.7,
+        "qsos": 423
       },
       {
         "band": "20m",
-        "lotw_confirmed": 1107,
-        "lotw_rate": 53.2,
+        "lotw_confirmed": 1108,
+        "lotw_rate": 53.3,
         "qrz_confirmed": 1271,
         "qrz_rate": 61.1,
         "qsos": 2079
@@ -32597,39 +32599,39 @@
       {
         "band": "17m",
         "lotw_confirmed": 509,
-        "lotw_rate": 63.6,
+        "lotw_rate": 63.5,
         "qrz_confirmed": 572,
-        "qrz_rate": 71.5,
-        "qsos": 800
+        "qrz_rate": 71.4,
+        "qsos": 801
       },
       {
         "band": "15m",
-        "lotw_confirmed": 572,
-        "lotw_rate": 59.7,
+        "lotw_confirmed": 574,
+        "lotw_rate": 59.9,
         "qrz_confirmed": 618,
         "qrz_rate": 64.5,
         "qsos": 958
       },
       {
         "band": "12m",
-        "lotw_confirmed": 246,
-        "lotw_rate": 78.3,
+        "lotw_confirmed": 247,
+        "lotw_rate": 78.7,
         "qrz_confirmed": 251,
         "qrz_rate": 79.9,
         "qsos": 314
       },
       {
         "band": "10m",
-        "lotw_confirmed": 612,
-        "lotw_rate": 60.6,
+        "lotw_confirmed": 616,
+        "lotw_rate": 61.0,
         "qrz_confirmed": 677,
         "qrz_rate": 67.0,
         "qsos": 1010
       },
       {
         "band": "6m",
-        "lotw_confirmed": 179,
-        "lotw_rate": 67.3,
+        "lotw_confirmed": 180,
+        "lotw_rate": 67.7,
         "qrz_confirmed": 183,
         "qrz_rate": 68.8,
         "qsos": 266
@@ -32655,22 +32657,22 @@
       {
         "band": "160m",
         "lotw_confirmed": 55,
-        "lotw_pending": 8,
-        "lotw_rate": 87.3,
+        "lotw_pending": 9,
+        "lotw_rate": 85.9,
         "qrz_confirmed": 49,
-        "qrz_pending": 14,
-        "qrz_rate": 77.8,
-        "worked_dxcc": 63
+        "qrz_pending": 15,
+        "qrz_rate": 76.6,
+        "worked_dxcc": 64
       },
       {
         "band": "80m",
-        "lotw_confirmed": 75,
+        "lotw_confirmed": 77,
         "lotw_pending": 11,
-        "lotw_rate": 87.2,
+        "lotw_rate": 87.5,
         "qrz_confirmed": 77,
-        "qrz_pending": 9,
-        "qrz_rate": 89.5,
-        "worked_dxcc": 86
+        "qrz_pending": 11,
+        "qrz_rate": 87.5,
+        "worked_dxcc": 88
       },
       {
         "band": "60m",
@@ -32685,21 +32687,21 @@
       {
         "band": "40m",
         "lotw_confirmed": 115,
-        "lotw_pending": 19,
-        "lotw_rate": 85.8,
+        "lotw_pending": 21,
+        "lotw_rate": 84.6,
         "qrz_confirmed": 114,
-        "qrz_pending": 20,
-        "qrz_rate": 85.1,
-        "worked_dxcc": 134
+        "qrz_pending": 22,
+        "qrz_rate": 83.8,
+        "worked_dxcc": 136
       },
       {
         "band": "30m",
         "lotw_confirmed": 120,
         "lotw_pending": 21,
         "lotw_rate": 85.1,
-        "qrz_confirmed": 118,
-        "qrz_pending": 23,
-        "qrz_rate": 83.7,
+        "qrz_confirmed": 119,
+        "qrz_pending": 22,
+        "qrz_rate": 84.4,
         "worked_dxcc": 141
       },
       {
@@ -32715,12 +32717,12 @@
       {
         "band": "17m",
         "lotw_confirmed": 184,
-        "lotw_pending": 20,
-        "lotw_rate": 90.2,
+        "lotw_pending": 21,
+        "lotw_rate": 89.8,
         "qrz_confirmed": 184,
-        "qrz_pending": 20,
-        "qrz_rate": 90.2,
-        "worked_dxcc": 204
+        "qrz_pending": 21,
+        "qrz_rate": 89.8,
+        "worked_dxcc": 205
       },
       {
         "band": "15m",
@@ -32744,9 +32746,9 @@
       },
       {
         "band": "10m",
-        "lotw_confirmed": 140,
-        "lotw_pending": 20,
-        "lotw_rate": 87.5,
+        "lotw_confirmed": 141,
+        "lotw_pending": 19,
+        "lotw_rate": 88.1,
         "qrz_confirmed": 143,
         "qrz_pending": 17,
         "qrz_rate": 89.4,
@@ -32785,16 +32787,16 @@
     ],
     "TABLE-010": [
       {
-        "lotw_confirmed": 2462,
-        "lotw_rate": 69.6,
+        "lotw_confirmed": 2481,
+        "lotw_rate": 69.8,
         "mode": "FT8",
-        "qrz_confirmed": 2551,
-        "qrz_rate": 72.1,
-        "qsos": 3536
+        "qrz_confirmed": 2553,
+        "qrz_rate": 71.9,
+        "qsos": 3552
       },
       {
-        "lotw_confirmed": 1604,
-        "lotw_rate": 47.7,
+        "lotw_confirmed": 1610,
+        "lotw_rate": 47.8,
         "mode": "SSB",
         "qrz_confirmed": 1880,
         "qrz_rate": 55.9,
@@ -32818,11 +32820,11 @@
       },
       {
         "lotw_confirmed": 113,
-        "lotw_rate": 43.6,
+        "lotw_rate": 43.5,
         "mode": "USB",
         "qrz_confirmed": 132,
-        "qrz_rate": 51.0,
-        "qsos": 259
+        "qrz_rate": 50.8,
+        "qsos": 260
       },
       {
         "lotw_confirmed": 18,
@@ -33036,6 +33038,18 @@
         {
           "band": "160m",
           "callsigns": [
+            "OY9JD"
+          ],
+          "continent": "EU",
+          "dxcc": 222,
+          "entity_name": "Faroe Islands",
+          "latest_qso_utc": "2026-12-09 21:42:30Z",
+          "qso_count": 1,
+          "service": "lotw"
+        },
+        {
+          "band": "160m",
+          "callsigns": [
             "OJ0Z"
           ],
           "continent": "EU",
@@ -33120,19 +33134,6 @@
         {
           "band": "80m",
           "callsigns": [
-            "C31CT",
-            "C31KC"
-          ],
-          "continent": "EU",
-          "dxcc": 203,
-          "entity_name": "Andorra",
-          "latest_qso_utc": "2026-12-03 22:01:30Z",
-          "qso_count": 2,
-          "service": "lotw"
-        },
-        {
-          "band": "80m",
-          "callsigns": [
             "TK4QP"
           ],
           "continent": "EU",
@@ -33176,6 +33177,18 @@
           "dxcc": 401,
           "entity_name": "Angola",
           "latest_qso_utc": "2026-08-22 22:10:45Z",
+          "qso_count": 1,
+          "service": "lotw"
+        },
+        {
+          "band": "80m",
+          "callsigns": [
+            "EA9AR"
+          ],
+          "continent": "AF",
+          "dxcc": 32,
+          "entity_name": "Ceuta & Melilla",
+          "latest_qso_utc": "2026-12-05 19:46:15Z",
           "qso_count": 1,
           "service": "lotw"
         },
@@ -33368,6 +33381,30 @@
           "dxcc": 404,
           "entity_name": "Burundi",
           "latest_qso_utc": "2025-11-13 20:50:00Z",
+          "qso_count": 1,
+          "service": "lotw"
+        },
+        {
+          "band": "40m",
+          "callsigns": [
+            "TL8GD"
+          ],
+          "continent": "AF",
+          "dxcc": 408,
+          "entity_name": "Central African Republic",
+          "latest_qso_utc": "2026-12-07 21:52:15Z",
+          "qso_count": 1,
+          "service": "lotw"
+        },
+        {
+          "band": "40m",
+          "callsigns": [
+            "TT1GD"
+          ],
+          "continent": "AF",
+          "dxcc": 410,
+          "entity_name": "Chad",
+          "latest_qso_utc": "2026-12-08 21:05:00Z",
           "qso_count": 1,
           "service": "lotw"
         },
@@ -34276,6 +34313,18 @@
           "dxcc": 464,
           "entity_name": "Namibia",
           "latest_qso_utc": "2024-11-03 16:56:00Z",
+          "qso_count": 1,
+          "service": "lotw"
+        },
+        {
+          "band": "17m",
+          "callsigns": [
+            "S01WS"
+          ],
+          "continent": "AF",
+          "dxcc": 302,
+          "entity_name": "Western Sahara",
+          "latest_qso_utc": "2026-12-06 09:30:11Z",
           "qso_count": 1,
           "service": "lotw"
         },
@@ -35230,18 +35279,6 @@
         {
           "band": "10m",
           "callsigns": [
-            "TO9W"
-          ],
-          "continent": "NA",
-          "dxcc": 213,
-          "entity_name": "Saint Martin",
-          "latest_qso_utc": "2026-12-05 14:13:00Z",
-          "qso_count": 1,
-          "service": "lotw"
-        },
-        {
-          "band": "10m",
-          "callsigns": [
             "PZ5RA"
           ],
           "continent": "SA",
@@ -35425,6 +35462,18 @@
         {
           "band": "160m",
           "callsigns": [
+            "OY9JD"
+          ],
+          "continent": "EU",
+          "dxcc": 222,
+          "entity_name": "Faroe Islands",
+          "latest_qso_utc": "2026-12-09 21:42:30Z",
+          "qso_count": 1,
+          "service": "qrz"
+        },
+        {
+          "band": "160m",
+          "callsigns": [
             "RI1FJL",
             "RI1FJZ"
           ],
@@ -35596,6 +35645,18 @@
         {
           "band": "80m",
           "callsigns": [
+            "3A2LF"
+          ],
+          "continent": "EU",
+          "dxcc": 260,
+          "entity_name": "Monaco",
+          "latest_qso_utc": "2026-12-05 22:41:00Z",
+          "qso_count": 1,
+          "service": "qrz"
+        },
+        {
+          "band": "80m",
+          "callsigns": [
             "4O4DB",
             "4O7CC"
           ],
@@ -35604,6 +35665,18 @@
           "entity_name": "Montenegro",
           "latest_qso_utc": "2026-11-01 20:39:15Z",
           "qso_count": 4,
+          "service": "qrz"
+        },
+        {
+          "band": "80m",
+          "callsigns": [
+            "EA9AR"
+          ],
+          "continent": "AF",
+          "dxcc": 32,
+          "entity_name": "Ceuta & Melilla",
+          "latest_qso_utc": "2026-12-05 19:46:15Z",
+          "qso_count": 1,
           "service": "qrz"
         },
         {
@@ -35772,6 +35845,30 @@
           "dxcc": 404,
           "entity_name": "Burundi",
           "latest_qso_utc": "2025-11-13 20:50:00Z",
+          "qso_count": 1,
+          "service": "qrz"
+        },
+        {
+          "band": "40m",
+          "callsigns": [
+            "TL8GD"
+          ],
+          "continent": "AF",
+          "dxcc": 408,
+          "entity_name": "Central African Republic",
+          "latest_qso_utc": "2026-12-07 21:52:15Z",
+          "qso_count": 1,
+          "service": "qrz"
+        },
+        {
+          "band": "40m",
+          "callsigns": [
+            "TT1GD"
+          ],
+          "continent": "AF",
+          "dxcc": 410,
+          "entity_name": "Chad",
+          "latest_qso_utc": "2026-12-08 21:05:00Z",
           "qso_count": 1,
           "service": "qrz"
         },
@@ -36158,18 +36255,6 @@
           "dxcc": 96,
           "entity_name": "Montserrat",
           "latest_qso_utc": "2026-06-17 23:14:00Z",
-          "qso_count": 1,
-          "service": "qrz"
-        },
-        {
-          "band": "30m",
-          "callsigns": [
-            "TO9W"
-          ],
-          "continent": "NA",
-          "dxcc": 213,
-          "entity_name": "Saint Martin",
-          "latest_qso_utc": "2026-12-05 00:23:00Z",
           "qso_count": 1,
           "service": "qrz"
         },
@@ -36692,6 +36777,18 @@
           "entity_name": "Seychelles",
           "latest_qso_utc": "2026-09-11 17:00:15Z",
           "qso_count": 2,
+          "service": "qrz"
+        },
+        {
+          "band": "17m",
+          "callsigns": [
+            "S01WS"
+          ],
+          "continent": "AF",
+          "dxcc": 302,
+          "entity_name": "Western Sahara",
+          "latest_qso_utc": "2026-12-06 09:30:11Z",
+          "qso_count": 1,
           "service": "qrz"
         },
         {
@@ -44187,12 +44284,6 @@
       {
         "band": "160m",
         "continent": "EU",
-        "dxcc": 222,
-        "entity_name": "Faroe Islands"
-      },
-      {
-        "band": "160m",
-        "continent": "EU",
         "dxcc": 233,
         "entity_name": "Gibraltar"
       },
@@ -45867,12 +45958,6 @@
       {
         "band": "80m",
         "continent": "EU",
-        "dxcc": 260,
-        "entity_name": "Monaco"
-      },
-      {
-        "band": "80m",
-        "continent": "EU",
         "dxcc": 180,
         "entity_name": "Mount Athos"
       },
@@ -45971,12 +46056,6 @@
         "continent": "AF",
         "dxcc": 408,
         "entity_name": "Central African Republic"
-      },
-      {
-        "band": "80m",
-        "continent": "AF",
-        "dxcc": 32,
-        "entity_name": "Ceuta & Melilla"
       },
       {
         "band": "80m",
@@ -49151,18 +49230,6 @@
         "continent": "AF",
         "dxcc": 409,
         "entity_name": "Cabo Verde"
-      },
-      {
-        "band": "40m",
-        "continent": "AF",
-        "dxcc": 408,
-        "entity_name": "Central African Republic"
-      },
-      {
-        "band": "40m",
-        "continent": "AF",
-        "dxcc": 410,
-        "entity_name": "Chad"
       },
       {
         "band": "40m",
@@ -52691,12 +52758,6 @@
         "continent": "AF",
         "dxcc": 286,
         "entity_name": "Uganda"
-      },
-      {
-        "band": "17m",
-        "continent": "AF",
-        "dxcc": 302,
-        "entity_name": "Western Sahara"
       },
       {
         "band": "17m",
