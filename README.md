@@ -1,8 +1,8 @@
 ![Log4OM Analysis banner](img/banner_analysis_tool.png)
 
-# About the app
+## About the app
 
-View QSO activity, LoTW and QRZ confirmations, and DXCC gaps from your Log4OM SQLite logbook. The app reads a snapshot and leaves the source logbook untouched. An LLM agent with local Python access can call `tools.py` directly. You can also connect through MCP with a client such as Codex or Open WebUI. [Architecture](ARCHITECTURE.md)
+View QSO activity, LoTW and QRZ confirmations, and DXCC gaps from your Log4OM SQLite logbook. The app reads a snapshot and leaves the source logbook untouched. The optional AI workflows are **powered by Codex** and use the same deterministic calculations as the reports. An LLM agent with local Python access can call `tools.py` directly. You can also connect through MCP with a client such as Codex or Open WebUI. [Architecture](ARCHITECTURE.md)
 
 ## Quick start on Windows
 
