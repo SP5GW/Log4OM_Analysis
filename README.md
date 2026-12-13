@@ -33,10 +33,6 @@ The project includes three Codex skills in `.agents/skills/`.
 | `log4om-chat-analysis` | Answers focused questions about QSO activity, confirmations, and DXCC with charts and tables in chat. |
 | `dxcc-gap-report` | Identifies unworked entities and pending LoTW and QRZ confirmations by band and continent. |
 
-## Build Windows releases
-
-From the source folder, run `python scripts/build_windows_installer.py` on Windows to build the installer and portable ZIP in `dist/`. To build the ZIP alone, run `python scripts/build_windows_release.py`.
-
 ## What to ask the agent
 
 | Workflow | Example prompt |
@@ -47,3 +43,7 @@ From the source folder, run `python scripts/build_windows_installer.py` on Windo
 | Compare monthly confirmations | “Show the monthly confirmation comparison for 40 m and 20 m.” |
 
 Add a date range, band, mode, or cutoff to narrow the analysis.
+
+## Build Windows releases
+
+From the source folder, run `python scripts/build_windows_installer.py` on Windows to build the installer and portable ZIP in `dist/`. To build the ZIP alone, run `python scripts/build_windows_release.py`.
