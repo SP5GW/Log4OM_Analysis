@@ -122,6 +122,40 @@ class AnalyticsTests(unittest.TestCase):
             con=sqlite3.connect(self.db.as_uri()+'?mode=ro',uri=True)
             try:con.execute('DELETE FROM Log')
             finally:con.close()
+    def test_graph010_accumulates_each_service_from_its_own_first_confirmed_qso(self):
+        with closing(sqlite3.connect(self.db)) as connection, connection:
+            self.conn = connection
+            self.add('8', 'DUP', '6m', 'FT4', '2026-03-05 00:00:00Z', 21, 'Entity', 'AS', {'qrz': True})
+            self.add('9', 'DUP', '6m', 'FT4', '2026-03-06 00:00:00Z', 21, 'Entity', 'AS', {'lotw': True, 'qrz': True})
+        report = analyze(self.db, cutoff='2026-04-01T00:00:00Z')
+        self.assertEqual(report['chart_data']['GRAPH-010'], [
+            {'month': '2026-01', 'worked_dxcc': 3, 'lotw_confirmed': 2, 'qrz_confirmed': 1},
+            {'month': '2026-02', 'worked_dxcc': 3, 'lotw_confirmed': 3, 'qrz_confirmed': 2},
+            {'month': '2026-03', 'worked_dxcc': 3, 'lotw_confirmed': 3, 'qrz_confirmed': 3},
+        ])
+        self.assertEqual(report['tables']['CUMULATIVE-DXCC'][-1], {'month': '2026-03', 'worked_dxcc': 3})
+        filtered = analyze(self.db, cutoff='2026-04-01T00:00:00Z', start='2026-03-01T00:00:00Z',
+                           bands=['6m'], modes=['FT4'])
+        self.assertEqual(filtered['chart_data']['GRAPH-010'], [
+            {'month': '2026-03', 'worked_dxcc': 1, 'lotw_confirmed': 1, 'qrz_confirmed': 1},
+        ])
+
+    def test_graph017_counts_active_lotw_entities_against_each_continent_total(self):
+        reference = Path(self.tmp.name) / 'reference.csv'
+        reference.write_text('dxcc,entity_name,continent,active\n'
+                             '21,Inactive entity,AS,false\n22,Active entity,AS,true\n'
+                             '281,Spain,EU,true\n282,Other entity,EU,true\n291,USA,NA,true\n')
+        report = self.compute(reference=reference)
+        coverage = {(row['continent'], row['band']): row for row in report['chart_data']['GRAPH-017']}
+        self.assertEqual(coverage['EU', '40m']['coverage_rate'], 50.0)
+        self.assertEqual(coverage['EU', '40m']['confirmed'], 1)
+        self.assertEqual(coverage['NA', '40m']['coverage_rate'], 100.0)
+        self.assertEqual(coverage['AS', '6m']['coverage_rate'], 0.0)
+        self.assertIsNone(coverage['Unknown', '40m']['coverage_rate'])
+        self.assertIsNone(coverage['AN', '40m']['coverage_rate'])
+        self.assertEqual(self.compute()['chart_data']['GRAPH-017'], [])
+        self.assertIn('GRAPH-017', self.compute()['unavailable'])
+
     def test_reference_and_no_reference(self):
         no=self.compute()
         self.assertEqual(no['tables']['TABLE-012'],[])

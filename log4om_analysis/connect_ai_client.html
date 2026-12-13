@@ -20,8 +20,14 @@
   </nav>
   <main>
     <h1>Connect an AI client</h1>
-    <p>Use an MCP-compatible AI client to ask questions about a saved Log4OM snapshot.</p>
+    <p>An AI agent that can run local Python can open the project folder and import the read-only
+       analytics functions directly from <code>tools.py</code>. The steps below cover the optional
+       MCP connection for clients such as Codex and Open WebUI.</p>
     <h2>Start the Log4OM MCP server</h2>
+    <p>If you enabled automatic MCP in desktop Setup, open the desktop app and connect to
+       <code>http://127.0.0.1:8766/mcp</code>. MCP uses the snapshot taken when the app opens.
+       Reopen the app to start MCP with a newer snapshot.</p>
+    <p>To start a separate MCP session manually, follow these steps.</p>
     <ol>
       <li>In the Log4OM Analysis folder, double-click <strong>Start Log4OM MCP.cmd</strong>.</li>
       <li>Select a saved SQLite snapshot, usually in the <code>data</code> folder.</li>
@@ -47,7 +53,7 @@ codex.cmd mcp list</code></pre>
     <h2>Try a question</h2>
     <p>“Using the Log4OM MCP tool, show monthly QSO activity on 40 m with a UTC cutoff of
        2026-12-01T00:00:00Z.” Use a cutoff appropriate to your selected snapshot.</p>
-    <p>The tools read the snapshot selected in the MCP launcher. If your client uses a cloud
+    <p>The tools read the snapshot selected at startup. If your client uses a cloud
        model, it may send the tool results to the model provider.</p>
   </main>
 </body>

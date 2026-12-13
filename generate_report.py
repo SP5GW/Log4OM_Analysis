@@ -2,18 +2,22 @@
 import argparse
 import json
 import os
+import re
 import secrets
 import shutil
 import sqlite3
 import tempfile
 import webbrowser
+from contextlib import ExitStack
 from datetime import date, timedelta
 from functools import partial
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, parse_qsl, urlsplit
 from log4om_analysis.analytics import analyze, analyze_latest
 from log4om_analysis.dashboard import AI_CLIENT_HELP, REPORT_FILES, chart_all, chart_inventory, export_tables, graph018_variants, render_graph018_variant, render_html
+from log4om_analysis.report_pdf import PdfExport
+from log4om_analysis.gap_tables import gap_filters
 from prepare_snapshot import PROJECT_ROOT, configured_logbook, prepare_snapshot, snapshot_origin
 
 def write_report(args, target, reference, *, start=None, end=None, end_date=None, snapshot_token=None):
@@ -38,20 +42,23 @@ def write_report(args, target, reference, *, start=None, end=None, end_date=None
     shutil.copyfile(AI_CLIENT_HELP, target / AI_CLIENT_HELP.name)
     for view in REPORT_FILES:
         render_html(stats, target, charts, missing, files, date_action=date_action,
-                    snapshot_token=snapshot_token, view=view)
+                    snapshot_token=snapshot_token, view=view, desktop=getattr(args, 'desktop', False))
     return stats, charts, files
 
 
 def serve_reports(args, reference):
+    desktop = getattr(args, 'desktop', False)
     cache_directory = PROJECT_ROOT / '.log4om-cache' / 'reports'
     cache_directory.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='session-', dir=cache_directory) as directory:
+    with tempfile.TemporaryDirectory(prefix='session-', dir=cache_directory) as directory, ExitStack() as cleanup:
         snapshot_token = secrets.token_urlsafe(32)
         root = Path(directory)
         active_args = args
         generation = 0
+        desktop_ready = False
         reports = {}
         variants = {}
+        exports = {}
 
         def ensure_report(report_args, name, **date_filters):
             if name not in reports:
@@ -63,17 +70,61 @@ def serve_reports(args, reference):
         ensure_report(active_args, 'full')
 
         class ReportHandler(SimpleHTTPRequestHandler):
-            def do_POST(self):
-                nonlocal active_args, generation
-                if self.path != '/refresh-snapshot':
-                    self.send_error(404)
-                    return
+            def send_json(self, payload, status=200):
+                body = json.dumps(payload).encode('utf-8')
+                self.send_response(status)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                self.wfile.write(body)
+
+            def authorized(self):
                 expected_host = f'127.0.0.1:{self.server.server_port}'
                 token = self.headers.get('X-Log4OM-Snapshot-Token', '')
-                if self.headers.get('Host') != expected_host or not secrets.compare_digest(
+                if self.headers.get('Host') == expected_host and secrets.compare_digest(
                     token.encode(), snapshot_token.encode()
                 ):
-                    self.send_error(403)
+                    return True
+                self.send_error(403)
+                return False
+
+            def pdf_action(self, name, query, action):
+                if not self.authorized():
+                    return
+                try:
+                    filters = gap_filters(reports[name], dict(parse_qsl(query, keep_blank_values=True)))
+                except ValueError as error:
+                    self.send_error(400, str(error))
+                    return
+                key = name, tuple(filters.items())
+                export = exports.get(key)
+                if action == 'start':
+                    if export is None:
+                        export = exports[key] = PdfExport(root / name, cache_directory, filters)
+                        cleanup.callback(export.cancel)
+                    result = export.start()
+                elif action == 'cancel' and export:
+                    result = export.cancel()
+                else:
+                    result = export.status() if export else {'state': 'idle'}
+                self.send_json(result)
+
+            def do_POST(self):
+                nonlocal active_args, generation
+                request = urlsplit(self.path)
+                parts = request.path.strip('/').split('/')
+                if len(parts) == 3 and parts[0] in reports and parts[1] == 'pdf' and parts[2] in ('start', 'cancel'):
+                    return self.pdf_action(parts[0], request.query, parts[2])
+                if self.path not in ('/refresh-snapshot', '/exit-app') or (self.path == '/exit-app' and not desktop):
+                    self.send_error(404)
+                    return
+                if not self.authorized():
+                    return
+                if self.path == '/exit-app':
+                    self.send_response(204)
+                    self.end_headers()
+                    self.server.desktop_exit_requested = True
                     return
                 current = reports.get(self.headers.get('X-Log4OM-Report', ''))
                 if current is None:
@@ -110,18 +161,37 @@ def serve_reports(args, reference):
                         filename = REPORT_FILES.get(self.headers.get('X-Log4OM-View'), REPORT_FILES['performance'])
                         payload = {'report_url': f'/{name}/{filename}#refresh-snapshot'}
                         status = 201
-                body = json.dumps(payload).encode('utf-8')
-                self.send_response(status)
-                self.send_header('Content-Type', 'application/json; charset=utf-8')
-                self.send_header('Content-Length', str(len(body)))
+                self.send_json(payload, status)
+
+            def send_report_pdf(self, name, filename):
+                if self.headers.get('Host') != f'127.0.0.1:{self.server.server_port}':
+                    self.send_error(403)
+                    return
+                pdf = root / name / filename
+                if not pdf.is_file():
+                    self.send_error(404, 'The report PDF is not ready.')
+                    return
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/pdf')
+                self.send_header('Content-Disposition', 'attachment; filename="Log4OM-report.pdf"')
+                self.send_header('Content-Length', str(pdf.stat().st_size))
                 self.send_header('Cache-Control', 'no-store')
                 self.end_headers()
-                self.wfile.write(body)
+                with pdf.open('rb') as stream:
+                    shutil.copyfileobj(stream, self.wfile)
 
             def do_GET(self):
+                nonlocal desktop_ready
                 request = urlsplit(self.path)
                 if request.path != '/':
                     parts = request.path.strip('/').split('/')
+                    if desktop and not desktop_ready and parts == ['full', REPORT_FILES['performance']]:
+                        desktop_ready = True
+                        print('Log4OM desktop report ready.', flush=True)
+                    if len(parts) == 2 and parts[0] in reports and re.fullmatch(r'report-[0-9a-f]{16}\.pdf', parts[1]):
+                        return self.send_report_pdf(*parts)
+                    if len(parts) == 3 and parts[0] in reports and parts[1:] == ['pdf', 'status']:
+                        return self.pdf_action(parts[0], request.query, 'status')
                     if len(parts) == 3 and parts[1] == 'charts' and parts[2].endswith('.png'):
                         report_name, _, filename = parts
                         stats = reports.get(report_name)
@@ -178,6 +248,10 @@ def serve_reports(args, reference):
             url = f'http://127.0.0.1:{server.server_port}/'
             try:
                 print(f'Interactive Log4OM report: {url}', flush=True)
+                if desktop:
+                    from log4om_analysis.desktop import serve_desktop
+                    serve_desktop(server, url, cache_directory.parent)
+                    return
                 if args.open_browser:
                     print('Keep this window open while using the reports. Press Ctrl+C to stop.', flush=True)
                     try:
@@ -203,7 +277,9 @@ def run():
     parser.add_argument('--output',default='output')
     parser.add_argument('--serve', action='store_true', help='Serve a local report with global date controls')
     parser.add_argument('--port', type=int, default=8765, help='Local port for --serve')
-    parser.add_argument('--open-browser', action='store_true', help='Open the default browser with --serve')
+    window = parser.add_mutually_exclusive_group()
+    window.add_argument('--open-browser', action='store_true', help='Open the default browser with --serve')
+    window.add_argument('--desktop', action='store_true', help='Open the Windows app window with --serve')
     parser.add_argument('--snapshot-source', type=Path, help='Original logbook to use for refresh with --serve')
     args=parser.parse_args()
     os.environ.setdefault('MPLCONFIGDIR', str(PROJECT_ROOT / '.log4om-cache' / 'matplotlib'))
@@ -217,8 +293,8 @@ def run():
             parser.error('--serve starts with the full database date range. Apply dates in the report.')
         serve_reports(args, reference)
         return
-    if args.open_browser or args.snapshot_source is not None:
-        parser.error('--open-browser and --snapshot-source require --serve')
+    if args.open_browser or args.desktop or args.snapshot_source is not None:
+        parser.error('--open-browser, --desktop and --snapshot-source require --serve')
     target=Path(args.output).resolve()
     stats, charts, files = write_report(args, target, reference, start=args.start, end=args.end)
     print(json.dumps({'output':str(target),'qsos':stats['kpis']['total_qsos'],'worked_dxcc':stats['kpis']['worked_dxcc'],'charts':len(charts),'csv':len(files)},indent=2))

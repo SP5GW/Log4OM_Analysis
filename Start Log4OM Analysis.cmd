@@ -33,5 +33,5 @@ popd
 exit /b 0
 
 :failed
-pause
+if not defined LOG4OM_DESKTOP pause
 exit /b 1

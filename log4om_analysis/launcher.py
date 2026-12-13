@@ -9,6 +9,7 @@ import sys
 import venv
 
 from prepare_snapshot import configured_logbook, prepare_snapshot
+from .desktop_mcp import desktop_mcp
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,12 +65,14 @@ def find_logbook(preference: Path) -> Path | None:
         print(f'The configured logbook was not found at {source}', flush=True)
     except (OSError, ValueError) as error:
         print(error, flush=True)
+    print('Select a Log4OM logbook in the file picker.', flush=True)
     return choose_logbook()
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database', type=Path, help='Use a specific Log4OM SQLite logbook or export')
+    parser.add_argument('--desktop', action='store_true', help='Open the dedicated Windows report window')
     args = parser.parse_args()
     try:
         preference = PROJECT_ROOT / '.log4om-cache' / 'launcher-logbook.txt'
@@ -83,12 +86,14 @@ def main() -> int:
         snapshot = prepare_snapshot(source.expanduser(), PROJECT_ROOT / 'data')
         preference.parent.mkdir(parents=True, exist_ok=True)
         preference.write_text(snapshot['source'], encoding='utf-8')
-        subprocess.run(
-            [python, PROJECT_ROOT / 'generate_report.py', '--database', snapshot['snapshot'],
-             '--reference', PROJECT_ROOT / 'DXCC_ENTITIES.csv', '--serve', '--port', '0',
-             '--open-browser', '--snapshot-source', snapshot['source']],
-            check=True,
-        )
+        start_mcp = args.desktop and preference.with_name('desktop-start-mcp').is_file()
+        with desktop_mcp(start_mcp, python, PROJECT_ROOT, snapshot['snapshot']):
+            subprocess.run(
+                [python, PROJECT_ROOT / 'generate_report.py', '--database', snapshot['snapshot'],
+                 '--reference', PROJECT_ROOT / 'DXCC_ENTITIES.csv', '--serve', '--port', '0',
+                 '--desktop' if args.desktop else '--open-browser', '--snapshot-source', snapshot['source']],
+                check=True,
+            )
     except KeyboardInterrupt:
         return 0
     except (OSError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as error:

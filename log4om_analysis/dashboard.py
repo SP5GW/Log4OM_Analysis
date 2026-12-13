@@ -2,17 +2,19 @@
 import csv
 import html
 import json
+from bisect import bisect_left
 from pathlib import Path
 from .analytics import CHALLENGE
+from .gap_tables import CONTINENT_NAMES, gap_filters
 
 REPORT_FILES = {'performance': 'performance_report.html', 'dxcc-gaps': 'dxcc_gap_report.html'}
 AI_CLIENT_HELP = Path(__file__).with_name('connect_ai_client.html')
 REPORT_LABELS = {'performance': 'Performance report', 'dxcc-gaps': 'DXCC gap analysis'}
+REPORT_CREDIT = 'Andrzej Mazur, SP5GW, v1.0 December 2026'
+PROJECT_URL = 'https://github.com/SP5GW/Log4OM_Analysis'
 
 COLORS = {'total': '#62768F', 'worked': '#62768F', 'lotw': '#087F72',
           'qrz': '#435CC2', 'pending': '#D49A47'}
-CONTINENT_NAMES = {'EU':'Europe', 'AF':'Africa', 'AS':'Asia', 'NA':'North America',
-                   'SA':'South America', 'OC':'Oceania', 'AN':'Antarctica', 'Unknown':'Unknown'}
 
 TABLE_DESCRIPTIONS = {
     'TABLE-001': ('Pending LoTW entities', 'Worked DXCC codes with no recorded LoTW confirmation, with callsign counts and latest contact dates.'),
@@ -84,6 +86,27 @@ def _style_chart(ax, title, *, title_pad=15):
     ax.tick_params(length=0, pad=6)
 
 
+def _smooth_monthly_progress(values, np):
+    """Interpolate between samples without overshooting or changing their values."""
+    values = np.asarray(values)
+    fraction = np.linspace(0, 1, 16, endpoint=False)
+    weight = fraction ** 2 * (3 - 2 * fraction)
+    positions = np.arange(len(values) - 1)[:, None] + fraction
+    counts = values[:-1, None] + np.diff(values)[:, None] * weight
+    return np.append(positions.ravel(), len(values) - 1), np.append(counts.ravel(), values[-1])
+
+
+def _dxcc_milestones(totals):
+    """Group ARRL Mixed DXCC thresholds by their first observed crossing month."""
+    thresholds = (100, 150, 200, 250, 275, 300, *range(305, totals[-1] + 1, 5))
+    markers = {}
+    for level in thresholds:
+        if level > totals[-1]:
+            break
+        markers.setdefault(bisect_left(totals, level), []).append(level)
+    return markers
+
+
 def chart_all(stats,out,*,eager_variants=True, only=None):
     import matplotlib
     matplotlib.use('Agg')
@@ -98,8 +121,14 @@ def chart_all(stats,out,*,eager_variants=True, only=None):
 def chart_inventory(stats):
     tables = stats['tables']
     missing = {}
+    if 'GRAPH-010' not in stats.get('chart_data', {}):
+        missing['GRAPH-010'] = 'Regenerate the report to calculate DXCC confirmation progress'
     if not tables['TABLE-012']:
         missing['GRAPH-016'] = 'Verified DXCC reference not supplied'
+    if reason := stats['unavailable'].get('GRAPH-017'):
+        missing['GRAPH-017'] = reason
+    elif 'GRAPH-017' not in stats.get('chart_data', {}):
+        missing['GRAPH-017'] = 'Regenerate the report to calculate LoTW coverage'
     if not tables['CUMULATIVE-CONFIRMED-CONTINENT']:
         missing['GRAPH-018'] = 'No QSOs with valid dates in the selected cohort'
     chart_ids = [f'GRAPH-{index:03d}' for index in range(1, 21)]
@@ -166,10 +195,11 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
         format_axis(ax,percentage=percentage)
         ax.legend(loc='lower left', bbox_to_anchor=(0, 1.01), ncol=len(fields), borderaxespad=0)
         save(id,title,title_pad=33)
-    def heat(rows,id,title,rowfield,colfields,valuefields,range100=True):
+    def heat(rows,id,title,rowfield,colfields,valuefields,annotations=None):
         if only is not None and only != id:
             return
-        fig,ax=plt.subplots(figsize=(8,max(4,len(rows)*.32)))
+        width = max(8, len(colfields) * .65 + 2) if annotations is not None else 8
+        fig,ax=plt.subplots(figsize=(width,max(4,len(rows)*.32)))
         if not rows or not valuefields:
             ax.text(.5, .5, 'No matching data', ha='center', va='center', transform=ax.transAxes)
             ax.set_axis_off()
@@ -177,24 +207,30 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
             return
         mat=np.array([[r.get(f) if r.get(f) is not None else np.nan for f in valuefields] for r in rows],dtype=float)
         if mat.size==0:mat=np.full((1,len(valuefields)),np.nan)
-        im=ax.imshow(np.ma.masked_invalid(mat),aspect='auto',vmin=0,vmax=100 if range100 else None,
-                     cmap='Blues', interpolation='nearest')
+        palette = plt.get_cmap('Blues').with_extremes(bad='#EDF1F6') if annotations is not None else 'Blues'
+        im=ax.imshow(np.ma.masked_invalid(mat),aspect='auto',vmin=0,vmax=100,
+                     cmap=palette, interpolation='nearest')
         ax.set_xticks(range(len(colfields)),colfields);ax.set_yticks(range(len(rows)),[str(r[rowfield]) for r in rows])
         ax.set_xticks(np.arange(len(colfields) + 1) - .5, minor=True)
         ax.set_yticks(np.arange(len(rows) + 1) - .5, minor=True)
         ax.grid(which='minor', color='#FFFFFF', linewidth=1.5)
         ax.tick_params(which='minor', length=0)
-        colorbar = fig.colorbar(im, ax=ax, label='%' if range100 else 'DXCC entities',
+        colorbar = fig.colorbar(im, ax=ax, label='Coverage (%)' if annotations is not None else '%',
                                 fraction=.04, pad=.035)
         colorbar.outline.set_visible(False)
         colorbar.ax.tick_params(length=0)
+        if annotations is not None:
+            ax.set_xlabel('Band · Cell labels show confirmed / eligible active entities')
         for i in range(len(rows)):
             for j in range(len(valuefields)):
                 if np.isfinite(mat[i,j]):
                     red, green, blue, _ = im.cmap(im.norm(mat[i,j]))
                     luminance = .2126*red + .7152*green + .0722*blue
-                    ax.text(j,i,f'{mat[i,j]:g}',ha='center',va='center',fontsize=8,
+                    label = annotations[i][j] if annotations is not None else f'{mat[i,j]:g}'
+                    ax.text(j,i,label,ha='center',va='center',fontsize=8,
                             color='#FFFFFF' if luminance < .48 else '#172D43')
+                elif annotations is not None:
+                    ax.text(j,i,'N/A',ha='center',va='center',fontsize=8,color='#485C72')
         save(id,title)
     a=t['TABLE-005'];m=t['TABLE-006'];b=t['TABLE-008'];d=t['TABLE-009'];modes=t['TABLE-010'];c=t['TABLE-011']
     base=[('qsos','QSOs','total'),('lotw_confirmed','LoTW','lotw'),('qrz_confirmed','QRZ','qrz')]
@@ -224,7 +260,48 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
         format_axis(ax,horizontal=True);ax.legend();save('GRAPH-007','QSO status by band — LoTW')
     heat(b,'GRAPH-008','QSO confirmation rate by band',['band'][0],['LoTW %','QRZ %'],['lotw_rate','qrz_rate'])
     bars(d,'GRAPH-009','Worked and confirmed DXCC by band',[r['band'] for r in d],[('worked_dxcc','Worked','worked'),('lotw_confirmed','LoTW','lotw'),('qrz_confirmed','QRZ','qrz')])
-    lines(t['CUMULATIVE-DXCC'],'GRAPH-010','Accumulated worked DXCC in selected cohort (QSO date)','month',[('worked_dxcc','Worked DXCC','worked')])
+    if reason := chart_inventory(stats)[1].get('GRAPH-010'):
+        missing['GRAPH-010'] = reason
+    elif only is None or only == 'GRAPH-010':
+        progress = stats['chart_data']['GRAPH-010']
+        fig, ax = plt.subplots(figsize=(10.5, 4.8))
+        if progress:
+            positions = range(len(progress))
+            for field, label, color, style, width, order in (
+                ('lotw_confirmed', 'LoTW confirmed', COLORS['lotw'], '-', 2.9, 3),
+                ('qrz_confirmed', 'QRZ confirmed', COLORS['qrz'], '--', 2.7, 4),
+                ('worked_dxcc', 'Worked DXCC', '#738397', ':', 1.8, 2),
+            ):
+                values = [row[field] for row in progress]
+                curve_x, curve_y = _smooth_monthly_progress(values, np)
+                ax.plot(curve_x, curve_y, linewidth=width, linestyle=style,
+                        color=color, label=f'{label}  {values[-1]:,}', zorder=order,
+                        marker='o' if len(progress) == 1 else None)
+            lotw = [row['lotw_confirmed'] for row in progress]
+            milestones = _dxcc_milestones(lotw)
+            if milestones:
+                ax.scatter(list(milestones), [lotw[index] for index in milestones],
+                           marker='D', s=45, color='#D49A47', edgecolor='white', linewidth=1,
+                           zorder=6, label='DXCC milestone')
+                for index, (month, levels) in enumerate(milestones.items()):
+                    ax.annotate(' / '.join(map(str, levels)), (month, lotw[month]),
+                                xytext=(0, 10 + 9 * (index % 2)), textcoords='offset points',
+                                ha='center', va='bottom', color='#785316', fontsize=9, weight='bold')
+            step = max(1, (len(progress) + 10) // 11)
+            ticks = sorted({*positions[::step], positions[-1]})
+            ax.set_xticks(ticks, [progress[index]['month'] for index in ticks],
+                          rotation=30 if len(ticks) > 6 else 0, ha='right' if len(ticks) > 6 else 'center')
+            ax.margins(y=.12)
+            ax.set_ylim(bottom=0)
+            ax.set_ylabel('Distinct DXCC entities')
+            ax.set_xlabel('UTC QSO month · Current logbook confirmations · Mixed DXCC thresholds')
+            format_axis(ax)
+            ax.legend(loc='lower left', bbox_to_anchor=(0, 1.01), ncol=4, borderaxespad=0)
+        else:
+            ax.text(.5, .5, 'No dated DXCC QSOs in the selected cohort', ha='center', va='center',
+                    transform=ax.transAxes)
+            ax.set_axis_off()
+        save('GRAPH-010', 'DXCC Confirmation Progress', title_pad=33 if progress else 15)
     bars(modes,'GRAPH-011','QSO counts by stored mode',[r['mode'] for r in modes],base)
     bars(modes,'GRAPH-012','QSO confirmation rates by mode',[r['mode'] for r in modes],[('lotw_rate','LoTW','lotw'),('qrz_rate','QRZ','qrz')],percentage=True)
     arr=[{'band':r['band'],'pending':r['lotw_pending']} for r in d]
@@ -244,16 +321,28 @@ def _render_charts(stats, out, plt, np, number_formatter, eager_variants, only):
              [('lotw_coverage_rate','LoTW','lotw'),('qrz_coverage_rate','QRZ','qrz')],
              percentage=True,count_fields=('lotw_confirmed','qrz_confirmed'))
     else:missing['GRAPH-016']='Verified DXCC reference not supplied'
-    cb=t['CONTINENT-BAND']; bandnames=[r['band'] for r in d]
-    indexed={(r['continent'],r['band']):r for r in cb}
-    rows=[{'continent':co,**{bb:indexed.get((co,bb),{}).get('lotw_confirmed',0) for bb in bandnames}} for co in ['EU','AF','AS','NA','SA','OC','AN','Unknown']]
-    heat(rows,'GRAPH-017','LoTW confirmed entity codes: continent × band','continent',bandnames,bandnames,False)
+    if reason := chart_inventory(stats)[1].get('GRAPH-017'):
+        missing['GRAPH-017'] = reason
+    elif only is None or only == 'GRAPH-017':
+        coverage_rows = stats['chart_data']['GRAPH-017']
+        bandnames = list(dict.fromkeys(row['band'] for row in coverage_rows))
+        indexed = {(row['continent'], row['band']): row for row in coverage_rows}
+        rows, annotations = [], []
+        for continent, name in CONTINENT_NAMES.items():
+            cells = [indexed[continent, band] for band in bandnames]
+            rows.append({'continent': name, **{cell['band']: cell['coverage_rate'] for cell in cells}})
+            annotations.append([
+                f"{cell['confirmed']}/{cell['eligible_total']}" if cell['eligible_total'] else 'N/A'
+                for cell in cells
+            ])
+        heat(rows,'GRAPH-017','LoTW DXCC coverage by continent and band','continent',
+             bandnames,bandnames,annotations)
     if only is None or only == 'GRAPH-018':
         variants = graph018_variants(t['CUMULATIVE-CONFIRMED-CONTINENT'])
         if variants:
             for chart_id, (continent, band, rows) in variants.items():
                 if eager_variants or chart_id == 'GRAPH-018':
-                    _draw_graph018(out / (chart_id + '.png'), continent, band, rows, plt, number_formatter)
+                    _draw_graph018(out / (chart_id + '.png'), continent, band, rows, plt, np, number_formatter)
             generated.append('GRAPH-018')
         else:
             missing['GRAPH-018'] = 'No QSOs with valid dates in the selected cohort'
@@ -280,7 +369,7 @@ def graph018_variants(cohort):
     return variants
 
 
-def _draw_graph018(path, continent, band, rows, plt, number_formatter):
+def _draw_graph018(path, continent, band, rows, plt, np, number_formatter):
     fig, ax = plt.subplots(figsize=(10, 4.5))
     months = [row['month'] for row in rows]
     positions = range(len(months))
@@ -288,7 +377,8 @@ def _draw_graph018(path, continent, band, rows, plt, number_formatter):
     ticks = sorted({*positions[::step], positions[-1]})
     for service, label in (('lotw', 'LoTW'), ('qrz', 'QRZ')):
         counts = [row[service + '_confirmed'] for row in rows]
-        ax.step(positions, counts, where='post', linewidth=2.2, color=COLORS[service],
+        curve_x, curve_y = _smooth_monthly_progress(counts, np)
+        ax.plot(curve_x, curve_y, linewidth=2.2, color=COLORS[service],
                 linestyle='-' if service == 'lotw' else '--',
                 label=f'{label} ({counts[-1]:,})', marker='o' if len(months) == 1 else None)
     ax.set_xticks(ticks, [months[i] for i in ticks], rotation=30, ha='right')
@@ -310,9 +400,10 @@ def render_graph018_variant(path, variant):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.ticker import StrMethodFormatter
+    import numpy as np
 
     with plt.rc_context(CHART_STYLE):
-        _draw_graph018(path, *variant, plt, StrMethodFormatter)
+        _draw_graph018(path, *variant, plt, np, StrMethodFormatter)
 
 
 def render_unworked_entities(rows, bands):
@@ -368,6 +459,7 @@ def render_dxcc_gaps(stats):
     tables = stats['tables']
     unavailable = stats['unavailable'].get('TABLE-015')
     bands = stats['metadata']['unworked_dxcc_bands']
+    defaults = gap_filters(stats)
     payload = {
         'unworked': tables['TABLE-015'],
         'allPending': {'lotw': tables['TABLE-001'], 'qrz': tables['TABLE-002']},
@@ -376,7 +468,8 @@ def render_dxcc_gaps(stats):
         'unworkedAvailable': unavailable is None,
     }
     data = json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c')
-    def filter_controls(prefix, legend, selected_band='All bands', selected_continent=''):
+    def filter_controls(prefix, legend):
+        selected_band, selected_continent = defaults[f'{prefix}-band'], defaults[f'{prefix}-continent']
         continents = ''.join(
             f'<option value="{code}"{" selected" if code == selected_continent else ""}>{name}</option>'
             for code, name in [('', 'All continents'), *CONTINENT_NAMES.items()]
@@ -391,7 +484,6 @@ def render_dxcc_gaps(stats):
             f'<label>Continent <select id="{prefix}-continent">{continents}</select></label></fieldset>'
         )
 
-    unworked_band = '80m' if '80m' in bands else 'All bands'
     note = (f'<p class="warn">{html.escape(unavailable)}. Pending confirmations use provisional continent assignments.</p>'
             if unavailable else '')
     return (
@@ -402,7 +494,7 @@ def render_dxcc_gaps(stats):
         'in the report. Select a band to see confirmations missing on that band.</p>'
         f'{note}'
         '<section><h2>Unworked DXCC entities</h2>'
-        f'{filter_controls("gap", "Filter unworked entities", unworked_band, "EU")}'
+        f'{filter_controls("gap", "Filter unworked entities")}'
         '<p><a href="tables/table-015.csv" download>Download unworked entities CSV</a></p>'
         '<div id="gap-unworked"></div></section>'
         '<section><h2>Pending LoTW confirmations</h2>'
@@ -506,7 +598,7 @@ def render_dxcc_gaps(stats):
 
 
 def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.1:8765/',
-                snapshot_token=None, view='performance'):
+                snapshot_token=None, view='performance', desktop=False):
     out=Path(out)
     def esc(x):return html.escape(str(x))
     def tab(rows):
@@ -527,6 +619,13 @@ def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.
         .report-nav a[aria-current="page"] { color: white; background: #12314c; font-weight: 600; }
         .report-nav .report-help { align-self: center; padding: .25rem .4rem; border: 0;
                                   background: transparent; font-size: .9rem; }
+        .report-nav button { font: inherit; color: #235a89; padding: .5rem .85rem;
+                             border: 1px solid #b7c8d8; border-radius: .4rem; background: white;
+                             cursor: pointer; }
+        #pdf-progress-panel { margin-bottom: 1rem; }
+        #pdf-progress { display: block; width: min(100%, 28rem); height: 1.15rem; accent-color: #235a89; }
+        #pdf-progress[hidden] { display: none; }
+        #pdf-status { margin: .35rem 0 0; }
         .report-controls ~ .report-controls { margin-top: .65rem; }
         .snapshot-source { margin: .75rem 0 0; }
     </style></head>''')
@@ -552,12 +651,149 @@ def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.
     else:
         reference_note = 'Continental counts are provisional without a verified reference.'
     parts.append(f'<h1>{esc(title)}</h1>')
+    parts.append('<p><small>Powered by Codex</small></p>')
+    parts.append(f'<p class="report-credit">{esc(REPORT_CREDIT)} · <a href="{esc(PROJECT_URL)}">GitHub</a></p>')
     # Each pair of sibling files shares the same snapshot and date scope.
     parts.append('<nav class="report-nav" aria-label="Reports">')
     for report_view, filename in REPORT_FILES.items():
         current = ' aria-current="page"' if report_view == view else ''
         parts.append(f'<a href="{filename}"{current}>{REPORT_LABELS[report_view]}</a>')
-    parts.append(f'<a class="report-help" href="{AI_CLIENT_HELP.name}">Connect an AI client</a></nav>')
+    parts.append(f'<a class="report-help" href="{AI_CLIENT_HELP.name}">Connect an AI client</a>')
+    if snapshot_token is not None:
+        parts.append(f'<button type="button" id="save-report-pdf" data-token="{esc(snapshot_token)}">Save report PDF</button>')
+        if desktop:
+            parts.append(f'<button type="button" id="exit-app" data-token="{esc(snapshot_token)}">Exit app</button>')
+    parts.append('</nav>')
+    if snapshot_token is not None:
+        parts.append('''<div id="pdf-progress-panel" hidden>
+            <progress id="pdf-progress" max="100" value="0" aria-label="PDF export progress"></progress>
+            <p id="pdf-status" role="status"></p>
+        </div>
+        <script>
+        {
+            const button = document.getElementById("save-report-pdf");
+            const panel = document.getElementById("pdf-progress-panel");
+            const progress = document.getElementById("pdf-progress");
+            const status = document.getElementById("pdf-status");
+            let state = "idle";
+            let downloadWhenReady = false;
+            let revision = 0;
+            let timer;
+            let selection = "";
+
+            function selectedGapFilters() {
+                const filters = new URLSearchParams();
+                for (const prefix of ["gap", "gap-lotw", "gap-qrz"]) {
+                    for (const field of ["band", "continent"]) {
+                        const id = prefix + "-" + field;
+                        const select = document.getElementById(id);
+                        if (select) filters.set(id, select.value);
+                    }
+                }
+                return filters.toString();
+            }
+
+            async function request(action) {
+                const response = await fetch("pdf/" + action + (selection ? "?" + selection : ""), {
+                    method: action === "status" ? "GET" : "POST",
+                    headers: {"X-Log4OM-Snapshot-Token": button.dataset.token}
+                });
+                if (!response.ok) throw new Error();
+                return response.json();
+            }
+
+            function present(result, version) {
+                if (version !== revision) return;
+                state = result.state;
+                const running = state === "running";
+                button.textContent = running ? "Cancel PDF" : "Save report PDF";
+                progress.hidden = !running;
+                panel.hidden = state === "idle";
+                if (running) {
+                    progress.value = result.percent;
+                    status.textContent = result.percent + "% · " + result.message;
+                    timer = setTimeout(() => poll(version), 600);
+                } else if (state === "ready") {
+                    status.textContent = "PDF ready. Select Save report PDF to download it.";
+                    if (downloadWhenReady) {
+                        downloadWhenReady = false;
+                        const link = document.createElement("a");
+                        link.href = result.download;
+                        link.download = "Log4OM-report.pdf";
+                        document.body.append(link);
+                        link.click();
+                        link.remove();
+                        status.textContent = "PDF download started.";
+                    }
+                } else if (state === "cancelled") {
+                    status.textContent = "PDF export cancelled.";
+                } else if (state === "failed") {
+                    status.textContent = "Could not create the PDF. Try again.";
+                }
+            }
+
+            async function poll(version) {
+                try {
+                    present(await request("status"), version);
+                } catch {
+                    if (version === revision && state === "running") {
+                        status.textContent = "Could not read PDF progress. Retrying…";
+                        timer = setTimeout(() => poll(version), 1200);
+                    }
+                }
+            }
+
+            button.addEventListener("click", async () => {
+                const action = state === "running" ? "cancel" : "start";
+                const version = ++revision;
+                clearTimeout(timer);
+                button.disabled = true;
+                downloadWhenReady = action === "start";
+                panel.hidden = false;
+                if (downloadWhenReady) {
+                    selection = selectedGapFilters();
+                    progress.hidden = false;
+                    progress.value = 0;
+                }
+                status.textContent = downloadWhenReady ? "Starting PDF export…" : "Cancelling PDF export…";
+                try {
+                    present(await request(action), version);
+                } catch {
+                    status.textContent = "Could not " + action + " the PDF export. Try again.";
+                    if (state === "running") timer = setTimeout(() => poll(version), 1200);
+                } finally {
+                    button.disabled = false;
+                }
+            });
+            document.addEventListener("DOMContentLoaded", () => {
+                selection = selectedGapFilters();
+                poll(revision);
+            });
+        }
+        </script>''')
+    if snapshot_token is not None and desktop:
+        parts.append('''<p id="exit-status" role="status" hidden></p>
+        <script>
+        {
+            const button = document.getElementById("exit-app");
+            const status = document.getElementById("exit-status");
+            button.addEventListener("click", async () => {
+                button.disabled = true;
+                status.hidden = false;
+                status.textContent = "Closing Log4OM Analysis…";
+                try {
+                    const response = await fetch("/exit-app", {
+                        method: "POST",
+                        headers: {"X-Log4OM-Snapshot-Token": button.dataset.token}
+                    });
+                    if (!response.ok) throw new Error();
+                } catch {
+                    status.textContent = "Could not close the app. You can close the window instead.";
+                    button.disabled = false;
+                }
+            });
+        }
+        </script>''')
     bounds = met['qso_date_bounds']
     if bounds['oldest']:
         start = (met['filters']['start_utc'] or bounds['oldest'])[:10]
@@ -652,8 +888,19 @@ def render_html(stats,out,chart_ids,missing,files,*,date_action='http://127.0.0.
         (out / REPORT_FILES[view]).write_text(''.join(parts), encoding='utf-8')
         return
     parts.append('<div class="grid">')
-    for name,val in [('Logged QSOs',k['total_qsos']),('Worked DXCC',k['worked_dxcc']),('Challenge band pairs',k['worked_challenge_pairs']),('LoTW confirmed QSOs',k['lotw_confirmed_qsos']),('QRZ confirmed QSOs',k['qrz_confirmed_qsos']),('LoTW confirmed DXCC',k['lotw_confirmed_dxcc']),('QRZ confirmed DXCC',k['qrz_confirmed_dxcc'])]:parts.append('<div class="tile">'+esc(name)+'<p><strong>'+esc(val)+'</strong></p></div>')
-    parts.append('</div><nav aria-label="Report sections"><a href="#charts">Charts</a> · '
+    tiles = [
+        ('Logged QSOs', 'total_qsos'),
+        ('Worked DXCC', 'worked_dxcc'),
+        ('LoTW Challenge Total', 'lotw_confirmed_challenge_pairs'),
+        ('LoTW confirmed QSOs', 'lotw_confirmed_qsos'),
+        ('QRZ confirmed QSOs', 'qrz_confirmed_qsos'),
+        ('LoTW confirmed DXCC', 'lotw_confirmed_dxcc'),
+        ('QRZ confirmed DXCC', 'qrz_confirmed_dxcc'),
+    ]
+    for label, key in tiles:
+        parts.append(f'<div class="tile">{esc(label)}<p><strong>{esc(k[key])}</strong></p></div>')
+    parts.append('</div><p><small>LoTW Challenge Total counts confirmed band–entity pairs recorded in this logbook.</small></p>'
+                 '<nav aria-label="Report sections"><a href="#charts">Charts</a> · '
                  '<a href="#tables">Tables and CSV downloads</a> · '
                  '<a href="#TABLE-015">Unworked DXCC</a></nav><h2 id="charts">Charts</h2>')
     paired_confirmations = 'GRAPH-005' in chart_ids and 'GRAPH-006' in chart_ids

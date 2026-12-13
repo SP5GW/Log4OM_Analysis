@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .database import read_snapshot, stable_hash
 
-VERSION = '1.5.0'
+VERSION = '1.5.2'
 SERVICES = {'lotw': 'LOTW', 'qrz': 'QRZCOM'}
 CHALLENGE = ['160m','80m','40m','30m','20m','17m','15m','12m','10m','6m']
 BANDS = ['2190m','630m','560m','160m','80m','60m','40m','30m','20m','17m','15m','12m','10m','6m','4m','2m','1.25m','70cm','33cm','23cm','13cm','9cm','6cm','3cm','1.25cm','6mm','4mm','2.5mm','2mm','1mm']
@@ -529,6 +529,28 @@ def confirmed_dxcc_by_continent_band(pairs, continent_codes):
     return rows
 
 
+def lotw_band_coverage(pairs, ref, continental_totals):
+    """Measure band-level LoTW coverage against active entities in each continent."""
+    if not ref:
+        return []
+    totals = {row['continent']: row['eligible_total'] for row in continental_totals}
+    confirmed_counts = Counter()
+    for (band, code), contacts in pairs.items():
+        entity = ref.get(code)
+        if entity and entity['active'] and confirmed(contacts, 'lotw'):
+            confirmed_counts[entity['continent'], band] += 1
+    bands = sorted({band for band, _ in pairs}, key=band_sort)
+    rows = []
+    for continent in CONTINENTS:
+        total = totals.get(continent)
+        for band in bands:
+            count = confirmed_counts[continent, band]
+            rows.append({'continent': continent, 'band': band, 'eligible_total': total,
+                         'confirmed': count if total else None,
+                         'coverage_rate': rate(count, total) if total else None})
+    return rows
+
+
 def cumulative_worked_dxcc(dx_groups, months):
     """Accumulate entities by first QSO month in the selected cohort."""
     first_dates = [min((row['date'] for row in rows if row['date']), default=None) for rows in dx_groups.values()]
@@ -541,6 +563,32 @@ def cumulative_worked_dxcc(dx_groups, months):
     return cumulative
 
 
+def first_confirmed_months(groups):
+    """Find each service's first dated QSO with a currently recorded confirmation."""
+    first_months = {}
+    for code, rows in groups.items():
+        for service in SERVICES:
+            first = min((row['date'] for row in rows
+                         if row['date'] is not None and row['flags'][service]), default=None)
+            if first is not None:
+                first_months[service, code] = first.strftime('%Y-%m')
+    return first_months
+
+
+def cumulative_confirmation_progress(dx_groups, worked):
+    """Add each service's distinct confirmed DXCC series to the worked timeline."""
+    monthly = {service: Counter() for service in SERVICES}
+    for (service, _), month in first_confirmed_months(dx_groups).items():
+        monthly[service][month] += 1
+    counts = dict.fromkeys(SERVICES, 0)
+    progress = []
+    for row in worked:
+        for service in SERVICES:
+            counts[service] += monthly[service][row['month']]
+        progress.append({**row, **{f'{service}_confirmed': count for service, count in counts.items()}})
+    return progress
+
+
 def cumulative_confirmed_dxcc(dx_groups, pairs, continent_codes, bands, months):
     """Accumulate entities by first QSO month with a recorded confirmation."""
     band_groups = defaultdict(dict)
@@ -551,18 +599,12 @@ def cumulative_confirmed_dxcc(dx_groups, pairs, continent_codes, bands, months):
     for band, groups in [(None, dx_groups)] + [
         (band, band_groups[band]) for band in bands
     ]:
-        first_confirmed_months = {}
-        for code, rows in groups.items():
-            for service in SERVICES:
-                first = min((row['date'] for row in rows
-                             if row['date'] is not None and row['flags'][service]), default=None)
-                if first is not None:
-                    first_confirmed_months[service, code] = first.strftime('%Y-%m')
+        first_months = first_confirmed_months(groups)
 
         for continent in CONTINENTS:
             monthly = {
-                service: Counter(first_confirmed_months[service, code] for code in continent_codes[continent]
-                                 if (service, code) in first_confirmed_months)
+                service: Counter(first_months[service, code] for code in continent_codes[continent]
+                                 if (service, code) in first_months)
                 for service in SERVICES
             }
             running_confirmed = dict.fromkeys(SERVICES, 0)
@@ -621,6 +663,7 @@ def unavailable_metrics(ref):
             'TABLE-012': 'Verified DXCC_ENTITIES.csv not supplied',
             'TABLE-015': 'Verified DXCC_ENTITIES.csv not supplied',
             'GRAPH-016': 'Verified entity denominator not supplied',
+            'GRAPH-017': 'Verified entity denominator not supplied',
             'KPI-019': 'Verified entity denominator not supplied',
             'KPI-020': 'Verified entity denominator not supplied',
         })
@@ -652,6 +695,10 @@ def calculate_sections(cohort: Cohort, *section_ids: str) -> dict:
         return confirmed_dxcc(dx_groups())
 
     @cache
+    def coverage():
+        return continental_coverage(ref, confirmed_entities()) if ref else []
+
+    @cache
     def continent_codes():
         return group_continental_entities(dx_groups(), ref)
 
@@ -662,6 +709,10 @@ def calculate_sections(cohort: Cohort, *section_ids: str) -> dict:
     @cache
     def months():
         return cumulative_months(rows, cohort.end)
+
+    @cache
+    def worked_timeline():
+        return cumulative_worked_dxcc(dx_groups(), months())
 
     @cache
     def quality():
@@ -679,13 +730,15 @@ def calculate_sections(cohort: Cohort, *section_ids: str) -> dict:
         'TABLE-009': lambda: dxcc_by_band(pairs()),
         'TABLE-010': lambda: qso_activity_breakdown(rows, 'mode'),
         'TABLE-011': lambda: dxcc_by_continent(continent_codes(), confirmed_entities()),
-        'TABLE-012': lambda: continental_coverage(ref, confirmed_entities()) if ref else [],
+        'TABLE-012': coverage,
         'TABLE-013': lambda: pending_band_entities(pairs(), entity_metadata(), ref),
         'TABLE-014': lambda: [quality()[0]],
         'TABLE-015': lambda: unworked_dxcc(ref, dx_groups().keys(), pairs(), cohort.metadata['unworked_dxcc_bands']) if ref else [],
         'CUMULATIVE-QSOS': lambda: cumulative_qso_activity(month_groups(), months()),
-        'CUMULATIVE-DXCC': lambda: cumulative_worked_dxcc(dx_groups(), months()),
+        'CUMULATIVE-DXCC': worked_timeline,
         'CONTINENT-BAND': lambda: confirmed_dxcc_by_continent_band(pairs(), continent_codes()),
+        'GRAPH-010': lambda: cumulative_confirmation_progress(dx_groups(), worked_timeline()),
+        'GRAPH-017': lambda: lotw_band_coverage(pairs(), ref, coverage()),
         'CUMULATIVE-CONFIRMED-CONTINENT': lambda: cumulative_confirmed_dxcc(
             dx_groups(), pairs(), continent_codes(), sorted({row['band'] for row in rows}, key=band_sort), months()),
         'data_quality': lambda: {'counts': dict(sorted(quality()[0].items())), 'details': quality()[1]},
@@ -711,10 +764,12 @@ def analyze_latest(database, *, start=None, end=None, bands=None, modes=None, re
 def _assemble_report(cohort):
     tables = calculate_sections(cohort)
     quality = tables.pop('data_quality')
+    chart_data = {chart: tables.pop(chart) for chart in ('GRAPH-010', 'GRAPH-017')}
     return {
         'metadata': cohort.metadata,
         'kpis': tables['TABLE-004'][0],
         'tables': tables,
+        'chart_data': chart_data,
         'data_quality': quality,
         'unavailable': unavailable_metrics(cohort.reference),
     }

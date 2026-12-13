@@ -1,6 +1,6 @@
 # Analytical tools for agents
 
-Import the functions below from `tools.py`. Each call runs one predefined analytical operation against a read-only snapshot. Calls require only Python and the project files. Use the existing CLI for a complete report.
+An agent that can run local Python can import these functions directly from `tools.py`. Each call runs one predefined analytical operation against a read-only snapshot. For clients that connect over MCP, the optional `mcp_server.py` exposes the same functions and takes the database and DXCC reference at startup. Use the existing CLI for a complete report.
 
 ## Shared parameters
 
