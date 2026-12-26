@@ -12,6 +12,21 @@ from log4om_analysis.analytics import analyze, analyze_latest, annual_activity, 
 from tools import get_confirmation_summary, get_data_quality, get_dxcc_analysis, get_qso_activity, get_station_overview
 
 class AnalyticsTests(unittest.TestCase):
+    def test_challenge_gaps(self):
+        from log4om_analysis.analytics import challenge_gaps
+        ref = {i: dict(name=str(i), continent='EU', active=i != 3) for i in range(1, 4)}
+        contact = dict(callsign=' a ', date=None, flags=dict(lotw=False, qrz=False))
+        other = dict(contact, callsign='B', flags=dict(lotw=True, qrz=False))
+        pairs = {('20m', 1): [contact, contact], ('20m', 2): [contact, other],
+                 ('40m', 3): [contact], ('60m', 1): [contact]}
+        result = challenge_gaps(pairs, ref, ['60m', '40m', '20m'])
+        self.assertEqual(result['bands'], ['40m', '20m'])
+        self.assertEqual(result['lotw']['calls'], [])
+        self.assertEqual(result['lotw']['continents']['EU']['cells'][1]['percentage'], 50)
+        self.assertEqual(result['lotw']['overall']['total']['unworked'], 2)
+        self.assertEqual([(r['callsign'], r['count']) for r in result['qrz']['calls']], [('A', 2)])
+        self.assertIsNone(challenge_gaps(pairs, None, ['20m']))
+
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/'test.sqlite'

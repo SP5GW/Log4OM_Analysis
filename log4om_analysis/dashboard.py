@@ -455,6 +455,16 @@ def render_unworked_entities(rows, bands):
     )
 
 
+def render_challenge(report):
+    if not report:
+        return '<p>Challenge matrix and callsign follow-up require an active DXCC reference.</p>'
+    if not report['bands']:
+        return '<p>No Challenge bands selected.</p>'
+    template = Path(__file__).with_name('challenge.html').read_text(encoding='utf8')
+    data = json.dumps(report, ensure_ascii=False).replace('<', '\\u003c')
+    return template.replace('__REGION_NAMES__', json.dumps(CONTINENT_NAMES)).replace('__CHALLENGE_DATA__', data)
+
+
 def render_dxcc_gaps(stats):
     tables = stats['tables']
     unavailable = stats['unavailable'].get('TABLE-015')
@@ -508,6 +518,8 @@ def render_dxcc_gaps(stats):
         '<h2>Gap overview</h2><p>The overview uses the continent selected under Unworked DXCC entities. '
         'Select a band here to see its unworked entities.</p>'
         '<div id="gap-overview"></div>'
+        + render_challenge(stats.get('challenge_gaps')) +
+
         '<noscript><p>Enable JavaScript to use the gap filters, or download the CSV files above.</p></noscript>'
         f'<script type="application/json" id="gap-data">{data}</script>'
         '''<script>

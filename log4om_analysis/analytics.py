@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .database import read_snapshot, stable_hash
 
-VERSION = '1.5.2'
+VERSION = '1.6.0'
 SERVICES = {'lotw': 'LOTW', 'qrz': 'QRZCOM'}
 CHALLENGE = ['160m','80m','40m','30m','20m','17m','15m','12m','10m','6m']
 BANDS = ['2190m','630m','560m','160m','80m','60m','40m','30m','20m','17m','15m','12m','10m','6m','4m','2m','1.25m','70cm','33cm','23cm','13cm','9cm','6cm','3cm','1.25cm','6mm','4mm','2.5mm','2mm','1mm']
@@ -436,6 +436,76 @@ def dxcc_by_band(pairs):
     return rows
 
 
+def challenge_summary(states):
+    counts = Counter(states)
+    total = sum(counts.values())
+    return {'confirmed': counts['confirmed'], 'pending': counts['pending'],
+            'unworked': counts['unworked'], 'percentage': rate(counts['confirmed'], total)}
+
+
+def challenge_totals(entities, bands):
+    return {
+        'entities': len(entities),
+        'cells': [challenge_summary(row['states'][band] for row in entities) for band in bands],
+        'total': challenge_summary(state for row in entities for state in row['states'].values()),
+    }
+
+
+def challenge_gaps(pairs, ref, selected_bands):
+    """Classify active pairs before attributing pending contacts to callsigns."""
+    if not ref:
+        return None
+    bands = [band for band in CHALLENGE if band in selected_bands]
+    active = [{'dxcc': code, 'entity_name': item['name'], 'continent': item['continent']}
+              for code, item in ref.items() if item['active']]
+    result = {'bands': bands}
+    for service in SERVICES:
+        entities = []
+        regions = defaultdict(list)
+        calls = defaultdict(dict)
+        for entity in sorted(active, key=pending_sort):
+            code = entity['dxcc']
+            states = {}
+            for band in bands:
+                contacts = pairs.get((band, code), [])
+                if not contacts:
+                    states[band] = 'unworked'
+                elif confirmed(contacts, service):
+                    states[band] = 'confirmed'
+                else:
+                    states[band] = 'pending'
+                    for contact in contacts:
+                        call = str(contact['callsign'] or '').strip().upper()
+                        if not call:
+                            continue
+                        entry = calls[call].setdefault(code, {**entity, 'bands': [], 'latest': None})
+                        if band not in entry['bands']:
+                            entry['bands'].append(band)
+                        date = contact['date']
+                        if date and (entry['latest'] is None or date > entry['latest']):
+                            entry['latest'] = date
+            row = {**entity, 'states': states, 'total': challenge_summary(states.values())}
+            entities.append(row)
+            regions[entity['continent']].append(row)
+
+        outstanding = []
+        for call, by_code in calls.items():
+            count = sum(len(item['bands']) for item in by_code.values())
+            if count >= 2:
+                latest = max((item['latest'] for item in by_code.values() if item['latest']), default=None)
+                outstanding.append({'callsign': call, 'count': count, 'latest_qso_utc': iso(latest),
+                                    'entities': [{key: value for key, value in item.items() if key != 'latest'}
+                                                 for item in by_code.values()]})
+        result[service] = {
+            'entities': entities,
+            'continents': {region: challenge_totals(rows, bands) for region, rows in regions.items()},
+            'overall': challenge_totals(entities, bands),
+            'calls': sorted(outstanding, key=lambda row: (-row['count'], row['callsign'])),
+        }
+    return result
+
+
+
 def pending_band_entities(pairs, meta, ref):
     """List outstanding band and entity pairs separately for each service."""
     outstanding = {}
@@ -731,6 +801,7 @@ def calculate_sections(cohort: Cohort, *section_ids: str) -> dict:
         'TABLE-010': lambda: qso_activity_breakdown(rows, 'mode'),
         'TABLE-011': lambda: dxcc_by_continent(continent_codes(), confirmed_entities()),
         'TABLE-012': coverage,
+        'challenge_gaps': lambda: challenge_gaps(pairs(), ref, cohort.metadata['unworked_dxcc_bands']),
         'TABLE-013': lambda: pending_band_entities(pairs(), entity_metadata(), ref),
         'TABLE-014': lambda: [quality()[0]],
         'TABLE-015': lambda: unworked_dxcc(ref, dx_groups().keys(), pairs(), cohort.metadata['unworked_dxcc_bands']) if ref else [],
@@ -766,6 +837,7 @@ def _assemble_report(cohort):
     quality = tables.pop('data_quality')
     chart_data = {chart: tables.pop(chart) for chart in ('GRAPH-010', 'GRAPH-017')}
     return {
+        'challenge_gaps': tables.pop('challenge_gaps'),
         'metadata': cohort.metadata,
         'kpis': tables['TABLE-004'][0],
         'tables': tables,

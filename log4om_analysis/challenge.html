@@ -1,0 +1,88 @@
+<style>
+#challenge .scrollbox{overflow:auto;max-height:62vh;border:1px solid #ccd6df}
+#challenge table{margin:0;width:100%;border-collapse:separate;border-spacing:1px;white-space:nowrap}
+#challenge td,#challenge th{text-align:center;padding:7px 9px;color:#172d40;background:#f1f5f9}
+#challenge th{background:#dce7ef}
+#challenge tr>:first-child{text-align:left;position:sticky;left:0;z-index:1}
+#challenge thead th{position:sticky;top:0;z-index:2}
+#challenge tfoot th,#challenge tfoot td{position:sticky;bottom:0;z-index:2;font-weight:bold}
+#challenge thead th:first-child,#challenge tfoot th:first-child{z-index:3}
+#challenge .confirmed{background:#a6e3bc}
+#challenge .pending{background:#ffbf75}
+#challenge .unworked{background:#e0e4e9}
+#challenge span{padding:3px 6px;border-radius:4px;display:inline-block}
+#challenge small{display:block;color:#304758}
+</style>
+<section id="challenge">
+<h2>DXCC Challenge gaps</h2>
+<p>Current entities only. Recorded confirmations within the report filters do not establish official award credit.</p>
+<fieldset><legend>Challenge matrix and callsigns</legend>
+<label>Confirmation source <select id="challenge-source"><option value="lotw">LoTW</option><option value="qrz">QRZ</option></select></label>
+<label>Aggregation <select id="challenge-view"><option value="entity">DXCC entity</option><option value="region">Continent</option></select></label>
+<label id="challenge-filter">Continent <select id="challenge-region"><option value="">All continents</option></select></label>
+</fieldset>
+<h3>DXCC vs. band matrix</h3>
+<p><span class="confirmed">C &middot; Confirmed</span> <span class="pending">P &middot; Worked, unconfirmed</span>
+<span class="unworked">U &middot; Unworked</span></p>
+<p>Counts appear in C / P / U order. Percentages show confirmed pairs divided by all possible pairs in each cell or total.</p>
+<div class="scrollbox" id="challenge-grid" tabindex="0"></div>
+<h3 id="challenge-title"></h3>
+<p>All continents. Each callsign has at least two outstanding pairs. The date covers the listed gaps only. Different callsigns may share a gap.</p>
+<div class="scrollbox" id="challenge-calls" tabindex="0"></div>
+</section>
+<script>
+{
+    const report = __CHALLENGE_DATA__;
+    const names = __REGION_NAMES__;
+    const el = key => document.getElementById("challenge-" + key);
+    const source = el("source"), view = el("view"), region = el("region");
+    const escapeText = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    const label = item => escapeText(item.entity_name) + " (" + item.dxcc + ")";
+    const headings = titles => "<thead><tr>" + titles.map(t => "<th scope='col'>" + t + "</th>").join("") + "</tr></thead>";
+    const counts = item => [item.confirmed, item.pending, item.unworked].join(" / ");
+    function summary(item) {
+        const color = "hsl(146 46% " + (97 - item.percentage * .38) + "%)";
+        return '<td style="background:' + color + '"><b>' + item.percentage.toFixed(1) +
+               "%</b><small>" + counts(item) + "</small></td>";
+    }
+    const totals = item => item.cells.map(summary).join("") + summary(item.total);
+    function statusCell(state) {
+        return '<td class="' + state + '" title="' + state + '">' + state[0].toUpperCase() + '</td>';
+    }
+    function drawMatrix() {
+        const data = report[source.value], grouped = view.value === "region";
+        el("filter").hidden = grouped;
+        const selected = grouped ? "" : region.value;
+        const scope = data.continents[selected] || data.overall;
+        const columns = grouped ? ["Continent","Entities"] : ["Entity (DXCC)", "Continent"];
+        const rows = grouped ?
+            Object.entries(data.continents).map(([code, item]) =>
+                '<tr><th scope="row">' + names[code] + '</th><td>' + item.entities + '</td>' + totals(item) + '</tr>') :
+            data.entities.filter(item => !selected || item.continent === selected).map(item =>
+                '<tr><th scope="row">' + label(item) + '</th><td>' + item.continent + '</td>' +
+                report.bands.map(b => statusCell(item.states[b])).join("") +
+                '<td title="' + counts(item.total) + '">' + item.total.confirmed + '</td></tr>');
+        el("grid").innerHTML = "<table>" + headings([...columns, ...report.bands, grouped ? "Total" : "Confirmed bands"]) +
+            "<tbody>" + rows.join("") + "</tbody><tfoot><tr><th>Total</th><td>" + scope.entities +
+            " entities</td>" + totals(scope) + "</tr></tfoot></table>";
+    }
+    function drawCalls() {
+        const calls = report[source.value].calls;
+        el("title").textContent = "Callsigns with multiple outstanding confirmations (" +
+            source.selectedOptions[0].text + ", " + calls.length + ")";
+        const rows = calls.map(call => {
+            const lines = format => call.entities.map(format).join("<br>");
+            return '<tr><th scope="row">' + escapeText(call.callsign) + '</th><td>' + lines(label) +
+                '</td><td>' + lines(e => e.continent) + '</td><td>' + lines(e => e.bands.join(", ")) +
+                '</td><td>' + call.count + '</td><td>' + (call.latest_qso_utc || "Undated") + '</td></tr>';
+        });
+        el("calls").innerHTML = rows.length ? "<table>" + headings(["Callsign","DXCC entity","Continent",
+            "Unconfirmed bands","Outstanding pairs","Latest QSO (UTC)"]) + "<tbody>" + rows.join("") +
+            "</tbody></table>" : "<p>No qualifying callsigns.</p>";
+    }
+    for (const code of Object.keys(report.lotw.continents)) region.add(new Option(names[code], code));
+    source.onchange = () => { drawMatrix(); drawCalls(); };
+    view.onchange = region.onchange = drawMatrix;
+    source.onchange();
+}
+</script>

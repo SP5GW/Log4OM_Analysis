@@ -14,7 +14,7 @@ Have Microsoft Edge and Python 3.10 or later installed. The first launch normall
 2. **Open.** Double-click the desktop shortcut or choose **Log4OM Analysis** from the Start menu. Wait for the startup popup to close. If prompted, choose your SQLite logbook. Switch between **Performance report** and **DXCC gap analysis** at the top. Use **Exit app** to close the session.
 3. **Uninstall.** Close Log4OM Analysis and Log4OM MCP. Run Setup again and click **Uninstall**, or use **Windows Settings → Apps → Installed apps → Log4OM Analysis → Uninstall**. Confirm and wait for the progress window to finish. Your snapshots, saved reports, and settings are kept.
 
-Use **Save report PDF** on either report page to export the graphs and gap tables. Find `Log4OM-report.pdf` in your Windows **Downloads** folder (`%USERPROFILE%\Downloads` by default), or in the download folder configured in your browser. The gap page uses the band and continent filters you selected. Use **Cancel PDF** to stop an export. [Microsoft Edge download location](https://support.microsoft.com/en-us/edge/find-where-your-browser-is-saving-downloads)
+Use **Save report PDF** on either report page to export the graphs and gap tables. Find `Log4OM-report.pdf` in your Windows **Downloads** folder (`%USERPROFILE%\Downloads` by default), or in the download folder configured in your browser. The gap page uses the band and continent filters you selected. Use **Cancel PDF** to stop an export. [Microsoft Edge download location](https://support.microsoft.com/en-us/edge/find-where-your-browser-is-saving-downloads
 
 ## Portable option
 

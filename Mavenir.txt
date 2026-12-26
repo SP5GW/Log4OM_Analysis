@@ -1,0 +1,31 @@
+My value proposition combines:
+- Deep understanding of telecom operators and their business challenges.
+- Technical credibility in discussions with customers' CTOs and CIOs.
+- Product strategy and software business expertise.
+- International management experience.
+- Understanding of the economics of a software vendor.
+
+My questions to Mavenir:
+1. Mandate: What business problem does the Mavenir wants me to solve?
+2. Scope: Any markets or prodcuts to focus on?
+3. Accountability: Would I own revenue targets, strategic accounts or regional business development?
+4. Seniority: Who would I report to?
+5. Career progression: How my careear progression could look like?
+
+
+helping telecom operators resolve the conflict between growing network demand, limited revenue growth and increasing operational complexity.
+
+
+Top operator challanges
+1	Revenue stagnation and ARPU pressure	Restore profitable growth	Critical (during last 10 years trafic grew 30% and reveues declined by 3% )
+2	Network and IT OPEX reduction	Improve EBITDA and cash flow	Critical
+3	5G monetisation	Generate returns on investments	Critical
+4	Legacy infrastructure modernisation	Reduce technical debt and TCO	Very high
+5	AI and autonomous networks	Improve operational productivity	Very high
+6	Cybersecurity and resilience	Protect critical infrastructure	Very high
+
+Operator challenge	            Mavenir offering	                Commercial opportunity
+Expensive legacy mobile core	Cloud-native packet core, IMS	    Very high
+Slow 5G monetisation	        Converged charging, digital BSS	    Very high
+High operational costs	        Cloud automation, AI and analytics	Very high
+

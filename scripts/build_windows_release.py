@@ -11,7 +11,7 @@ RELEASE_FILES = (
     'log4om_analysis/analytics.py', 'log4om_analysis/dashboard.py',
     'log4om_analysis/desktop.py', 'log4om_analysis/desktop_mcp.py', 'log4om_analysis/report_pdf.py',
     'log4om_analysis/gap_tables.py',
-    'log4om_analysis/connect_ai_client.html',
+    'log4om_analysis/connect_ai_client.html', 'log4om_analysis/challenge.html',
     'log4om_analysis/database.py', 'log4om_analysis/queries.sql', 'DXCC_ENTITIES.csv', 'docs/DXCC_ENTITIES.md',
     'Agents.md', 'README.md', 'img/banner_analysis_tool.png', 'ARCHITECTURE.md', 'REQUIREMENTS.md', 'ANALYTICS_RULES.md',
     'docs/LOG4OM_SCHEMA.md', 'docs/LOG4OM_SEMANTICS.md', 'TOOLS.md',
